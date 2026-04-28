@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Skills Builder — The AI Workshop</title>
+  <meta name="description" content="Build Claude-optimized prompts using Anthropic's official skill patterns: XML structure, extended thinking, citations, persona, self-critique, and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="skills">
+
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">the ai <span>workshop</span></a>
+    <ul class="nav-links" role="list">
+      <li><a href="learn.html" data-shuffle>learn</a></li>
+      <li><a href="library.html" data-shuffle>library</a></li>
+      <li><a href="builder.html" data-shuffle>prompt builder</a></li>
+      <li><a href="skills.html" class="active">claude skills builder</a></li>
+    </ul>
+    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="nav-github" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+    <button class="nav-menu-btn" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+  </nav>
+
+  <div class="nav-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <button class="nav-overlay-close" aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <a href="learn.html">learn</a><a href="library.html">library</a><a href="builder.html">prompt builder</a><a href="skills.html">claude skills builder</a>
+  </div>
+
+  <main class="page">
+
+    <!-- HERO -->
+    <header class="builder-hero" aria-labelledby="skills-heading">
+      <p class="section-eyebrow reveal">claude-specific · anthropic best practices</p>
+      <h1 class="section-title reveal" id="skills-heading">Claude Skills<br>Builder</h1>
+      <p class="builder-hero-sub reveal">Apply Anthropic's official Claude skill patterns in 4 steps — select a skill, define your task, configure settings, and get a production-ready prompt engineered for Claude's unique capabilities.</p>
+    </header>
+
+    <!-- WIZARD LAYOUT -->
+    <div class="builder-layout">
+
+      <!-- LEFT: WIZARD -->
+      <div class="builder-wizard-col" role="form" aria-label="Skills builder wizard">
+
+        <!-- Progress bar -->
+        <div class="progress-bar" role="progressbar" aria-label="Step progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+          <div class="prog-seg current" data-seg="1" title="Step 1: Choose Skill"></div>
+          <div class="prog-seg" data-seg="2" title="Step 2: Define Task"></div>
+          <div class="prog-seg" data-seg="3" title="Step 3: Configure"></div>
+          <div class="prog-seg" data-seg="4" title="Step 4: Generate"></div>
+        </div>
+
+        <!-- ── STEP 1: SKILL SELECTION ── -->
+        <div class="step-panel is-active" data-step="1">
+          <p class="step-label">Step 1 of 4</p>
+          <h2 class="step-title">Choose a Claude Skill</h2>
+          <div class="skill-picker" role="radiogroup" aria-label="Select Claude skill" id="skill-picker">
+
+            <button class="skill-pick-btn" data-skill="xml" role="radio" aria-checked="false">
+              <span class="skill-pick-num">01</span>
+              <div class="skill-pick-info">
+                <span class="skill-pick-name">XML Deep Structure</span>
+                <span class="skill-pick-cat">Structure · Highest Impact</span>
+              </div>
+            </button>
+
+            <button class="skill-pick-btn" data-skill="thinking" role="radio" aria-checked="false">
+              <span class="skill-pick-num">02</span>
+              <div class="skill-pick-info">
+                <span class="skill-pick-name">Extended Thinking</span>
+                <span class="skill-pick-cat">Reasoning · Claude 3.5+</span>
+              </div>
+            </button>
+
+            <button class="skill-pick-btn" data-skill="calibration" role="radio" aria-checked="false">
+              <span class="skill-pick-num">03</span>
+              <div class="skill-pick-info">
+                <span class="skill-pick-name">Uncertainty Calibration</span>
+                <span class="skill-pick-cat">Accuracy · Research</span>
+              </div>
+            </button>
+
+            <button class="skill-pick-btn" data-skill="longcontext" role="radio" aria-checked="false">
+              <span class="skill-pick-num">04</span>
+              <div class="skill-pick-info">
+                <span class="skill-pick-name">Long-Context Synthesis</span>
+                <span class="skill-pick-cat">Document Work · 200k tokens</span>
+              </div>
+            </button>
+
+            <button class="skill-pick-btn" data-skill="persona" role="radio" aria-checked="false">
+              <span class="skill-pick-num">05</span>
+              <div class="skill-pick-info">
+                <span class="skill-pick-name">Deep Persona Immersion</span>
+                <span class="skill-pick-cat">Roleplay · Consistency</span>
+              </div>
+            </button>
+
+            <button class="skill-pick-btn" data-skill="perspectives" role="radio" aria-checked="false">
+              <span class="skill-pick-num">06</span>
+              <div class="skill-pick-info">
+                <span class="skill-pick-name">Multi-Perspective Analysis</span>
+                <span class="skill-pick-cat">Analysis · Decision-Making</span>
+              </div>
+            </button>
+
+            <button class="skill-pick-btn" data-skill="voice" role="radio" aria-checked="false">
+              <span class="skill-pick-num">07</span>
+              <div class="skill-pick-info">
+                <span class="skill-pick-name">Voice Matching</span>
+                <span class="skill-pick-cat">Writing · Ghostwriting</span>
+              </div>
+            </button>
+
+            <button class="skill-pick-btn" data-skill="code" role="radio" aria-checked="false">
+              <span class="skill-pick-num">08</span>
+              <div class="skill-pick-info">
+                <span class="skill-pick-name">Code Architecture Review</span>
+                <span class="skill-pick-cat">Code · Security · Perf</span>
+              </div>
+            </button>
+
+            <button class="skill-pick-btn" data-skill="selfcritique" role="radio" aria-checked="false">
+              <span class="skill-pick-num">09</span>
+              <div class="skill-pick-info">
+                <span class="skill-pick-name">Self-Critique Loop</span>
+                <span class="skill-pick-cat">Quality · Iteration</span>
+              </div>
+            </button>
+
+            <button class="skill-pick-btn" data-skill="citation" role="radio" aria-checked="false">
+              <span class="skill-pick-num">10</span>
+              <div class="skill-pick-info">
+                <span class="skill-pick-name">Citation-Mode Research</span>
+                <span class="skill-pick-cat">Research · Compliance</span>
+              </div>
+            </button>
+
+          </div>
+          <div class="step-footer">
+            <button class="step-back" disabled aria-label="Previous step">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              Back
+            </button>
+            <p style="font-family:var(--font-mono);font-size:.6875rem;color:var(--white)">click a skill to continue</p>
+          </div>
+        </div>
+
+        <!-- ── STEP 2: TASK ── -->
+        <div class="step-panel" data-step="2">
+          <p class="step-label">Step 2 of 4</p>
+          <h2 class="step-title">Define Your Task</h2>
+
+          <div id="skill-context-banner" style="padding:.875rem 1rem;background:rgba(232,160,32,0.06);border:1px solid rgba(232,160,32,0.2);border-radius:var(--r-sm);margin-bottom:1.5rem;font-size:.8125rem;color:var(--white);line-height:1.55"></div>
+
+          <div class="field-wrap">
+            <label class="field-label" for="skill-task-ta">
+              What do you want Claude to do?
+            </label>
+            <textarea class="field-ta" id="skill-task-ta" rows="5" placeholder="e.g. Analyze our pricing strategy and identify three specific optimizations to increase average contract value by 20%…"></textarea>
+          </div>
+
+          <div class="field-wrap">
+            <label class="field-label" for="skill-context-ta">
+              Background context <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--white)">(optional)</span>
+            </label>
+            <textarea class="field-ta" id="skill-context-ta" rows="3" placeholder="Any background information, role context, or constraints Claude should know…"></textarea>
+          </div>
+
+          <!-- File upload -->
+          <div class="field-wrap">
+            <p class="field-label" style="margin-bottom:.625rem">Upload File Context <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--white)">(optional — .txt, .md, .csv, .pdf)</span></p>
+            <label class="file-upload-label" for="skill-context-file" id="skill-file-upload-label">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span id="skill-file-upload-text">Drop file here or click to browse</span>
+            </label>
+            <input type="file" id="skill-context-file" accept=".txt,.md,.csv,.json,.pdf" style="display:none" aria-label="Upload context file">
+            <p style="font-family:var(--font-mono);font-size:.625rem;color:var(--white);margin-top:.5rem;letter-spacing:.03em;">PDF files must be less than 10 MB</p>
+            <div id="skill-file-status" style="display:none;margin-top:.625rem;padding:.625rem 1rem;background:var(--grey-800);border:1px solid var(--grey-700);border-radius:var(--r-sm);font-family:var(--font-mono);font-size:.6875rem;color:var(--white);justify-content:space-between;align-items:center">
+              <span id="skill-file-name"></span>
+              <button id="skill-file-remove" style="background:none;border:none;color:var(--white);cursor:none;font-size:.75rem;transition:color var(--fast)" aria-label="Remove file">✕</button>
+            </div>
+          </div>
+
+          <div class="step-footer">
+            <button class="step-back" aria-label="Previous step">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              Back
+            </button>
+            <button class="btn btn-primary btn-sm" id="skill-task-next">
+              Continue
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── STEP 3: SKILL SETTINGS ── -->
+        <div class="step-panel" data-step="3">
+          <p class="step-label">Step 3 of 4</p>
+          <h2 class="step-title">Configure Skill</h2>
+
+          <!-- Settings panels — one per skill, shown dynamically -->
+          <div id="settings-xml" class="skill-settings-panel">
+            <p style="font-size:.875rem;color:var(--white);line-height:1.6;margin-bottom:1.25rem">Choose which XML sections to include. Each tag gives Claude a distinct semantic context to process separately.</p>
+            <div class="accordion open">
+              <button class="acc-head">XML Sections <svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="acc-body"><div class="acc-inner">
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">&lt;role&gt; tag</p><p class="toggle-row-desc">Sets Claude's expert identity and perspective</p></div>
+                  <label class="tog"><input type="checkbox" id="xml-role" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">&lt;context&gt; tag</p><p class="toggle-row-desc">Background information and situational data</p></div>
+                  <label class="tog"><input type="checkbox" id="xml-context" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">&lt;constraints&gt; tag</p><p class="toggle-row-desc">Rules, limits, and what to avoid</p></div>
+                  <label class="tog"><input type="checkbox" id="xml-constraints" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">&lt;examples&gt; tag</p><p class="toggle-row-desc">Few-shot examples for pattern matching</p></div>
+                  <label class="tog"><input type="checkbox" id="xml-examples"><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">&lt;output_format&gt; tag</p><p class="toggle-row-desc">Specifies the structure of the response</p></div>
+                  <label class="tog"><input type="checkbox" id="xml-format" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+              </div></div>
+            </div>
+          </div>
+
+          <div id="settings-thinking" class="skill-settings-panel" style="display:none">
+            <p style="font-size:.875rem;color:var(--white);line-height:1.6;margin-bottom:1.25rem">Configure how deeply Claude should reason before answering. Deeper thinking = better results on complex tasks, slower response.</p>
+            <div class="accordion open">
+              <button class="acc-head">Thinking Settings <svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="acc-body"><div class="acc-inner">
+                <div class="slider-wrap">
+                  <div class="slider-top">
+                    <span>Thinking depth</span>
+                    <span class="slider-val" id="thinking-depth-label">Medium</span>
+                  </div>
+                  <input type="range" class="range-input" id="thinking-depth" min="0" max="2" value="1">
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Challenge initial assumptions</p><p class="toggle-row-desc">Instruct Claude to question its first answer</p></div>
+                  <label class="tog"><input type="checkbox" id="thinking-challenge" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Show reasoning steps</p><p class="toggle-row-desc">Include thinking process in the response</p></div>
+                  <label class="tog"><input type="checkbox" id="thinking-show" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+              </div></div>
+            </div>
+          </div>
+
+          <div id="settings-calibration" class="skill-settings-panel" style="display:none">
+            <p style="font-size:.875rem;color:var(--white);line-height:1.6;margin-bottom:1.25rem">Configure how Claude flags uncertainty in its responses to reduce hallucinations.</p>
+            <div class="accordion open">
+              <button class="acc-head">Calibration Settings <svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="acc-body"><div class="acc-inner">
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Confidence markers [high/mid/low]</p><p class="toggle-row-desc">Append confidence level to each claim</p></div>
+                  <label class="tog"><input type="checkbox" id="cal-markers" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Source verification flags</p><p class="toggle-row-desc">Flag claims that need external verification</p></div>
+                  <label class="tog"><input type="checkbox" id="cal-verify" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Explicit knowledge cutoff notes</p><p class="toggle-row-desc">Note when information may be outdated</p></div>
+                  <label class="tog"><input type="checkbox" id="cal-cutoff"><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+              </div></div>
+            </div>
+          </div>
+
+          <div id="settings-longcontext" class="skill-settings-panel" style="display:none">
+            <p style="font-size:.875rem;color:var(--white);line-height:1.6;margin-bottom:1.25rem">Optimize Claude's behavior for long document analysis across its 200k token context window.</p>
+            <div class="accordion open">
+              <button class="acc-head">Long-Context Settings <svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="acc-body"><div class="acc-inner">
+                <div class="slider-wrap">
+                  <div class="slider-top">
+                    <span>Number of documents</span>
+                    <span class="slider-val" id="lc-docs-label">3</span>
+                  </div>
+                  <input type="range" class="range-input" id="lc-docs" min="1" max="10" value="3">
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Cross-reference sections</p><p class="toggle-row-desc">Cite specific documents and sections per claim</p></div>
+                  <label class="tog"><input type="checkbox" id="lc-crossref" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Detect contradictions</p><p class="toggle-row-desc">Flag when documents disagree on facts</p></div>
+                  <label class="tog"><input type="checkbox" id="lc-contradict" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+              </div></div>
+            </div>
+          </div>
+
+          <div id="settings-persona" class="skill-settings-panel" style="display:none">
+            <p style="font-size:.875rem;color:var(--white);line-height:1.6;margin-bottom:1.25rem">Define the expert persona Claude will embody throughout the conversation.</p>
+            <div class="field-wrap">
+              <label class="field-label" for="persona-role">Expert role / title</label>
+              <input type="text" class="field-ta" style="min-height:0;padding:.75rem 1rem" id="persona-role" placeholder="e.g. Senior VC partner with 20 years in B2B SaaS investments…">
+            </div>
+            <div class="accordion open">
+              <button class="acc-head">Persona Settings <svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="acc-body"><div class="acc-inner">
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Reference background naturally</p><p class="toggle-row-desc">Draw on experience in every response</p></div>
+                  <label class="tog"><input type="checkbox" id="persona-ref" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Never break character</p><p class="toggle-row-desc">No "as an AI" disclaimers</p></div>
+                  <label class="tog"><input type="checkbox" id="persona-nobreak" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+              </div></div>
+            </div>
+          </div>
+
+          <div id="settings-perspectives" class="skill-settings-panel" style="display:none">
+            <p style="font-size:.875rem;color:var(--white);line-height:1.6;margin-bottom:1.25rem">Configure the analytical framework for exploring multiple perspectives before synthesis.</p>
+            <div class="accordion open">
+              <button class="acc-head">Analysis Settings <svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="acc-body"><div class="acc-inner">
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Include strongest case FOR</p><p class="toggle-row-desc">Steelman the affirmative position</p></div>
+                  <label class="tog"><input type="checkbox" id="persp-for" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Include strongest case AGAINST</p><p class="toggle-row-desc">Steelman the opposing position</p></div>
+                  <label class="tog"><input type="checkbox" id="persp-against" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Include skeptic perspective</p><p class="toggle-row-desc">What a rigorous skeptic would challenge</p></div>
+                  <label class="tog"><input type="checkbox" id="persp-skeptic" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">What evidence would change analysis</p><p class="toggle-row-desc">Force Claude to identify falsifiable conditions</p></div>
+                  <label class="tog"><input type="checkbox" id="persp-evidence" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Final synthesis</p><p class="toggle-row-desc">Balanced conclusion across all perspectives</p></div>
+                  <label class="tog"><input type="checkbox" id="persp-synthesis" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+              </div></div>
+            </div>
+          </div>
+
+          <div id="settings-voice" class="skill-settings-panel" style="display:none">
+            <p style="font-size:.875rem;color:var(--white);line-height:1.6;margin-bottom:1.25rem">Configure voice matching for ghostwriting and brand content generation.</p>
+            <div class="accordion open">
+              <button class="acc-head">Voice Settings <svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="acc-body"><div class="acc-inner">
+                <div class="slider-wrap">
+                  <div class="slider-top">
+                    <span>Number of writing samples to provide</span>
+                    <span class="slider-val" id="voice-samples-label">3</span>
+                  </div>
+                  <input type="range" class="range-input" id="voice-samples" min="1" max="5" value="3">
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Analyze vocabulary patterns</p><p class="toggle-row-desc">Word choice, register, and vocabulary level</p></div>
+                  <label class="tog"><input type="checkbox" id="voice-vocab" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Analyze sentence rhythm</p><p class="toggle-row-desc">Length patterns, pauses, and pacing</p></div>
+                  <label class="tog"><input type="checkbox" id="voice-rhythm" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Analyze tonal register</p><p class="toggle-row-desc">Formal/casual, warm/clinical relationship to reader</p></div>
+                  <label class="tog"><input type="checkbox" id="voice-tone" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+              </div></div>
+            </div>
+          </div>
+
+          <div id="settings-code" class="skill-settings-panel" style="display:none">
+            <p style="font-size:.875rem;color:var(--white);line-height:1.6;margin-bottom:1.25rem">Configure the scope of Claude's code architecture review.</p>
+            <div class="accordion open">
+              <button class="acc-head">Review Scope <svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="acc-body"><div class="acc-inner">
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Security vulnerabilities</p><p class="toggle-row-desc">Injection, auth flaws, data exposure, etc.</p></div>
+                  <label class="tog"><input type="checkbox" id="code-security" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Architecture anti-patterns</p><p class="toggle-row-desc">Design flaws, coupling, abstraction issues</p></div>
+                  <label class="tog"><input type="checkbox" id="code-arch" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Performance bottlenecks</p><p class="toggle-row-desc">N+1 queries, memory leaks, blocking operations</p></div>
+                  <label class="tog"><input type="checkbox" id="code-perf" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Missing abstractions</p><p class="toggle-row-desc">Repeated patterns that should be extracted</p></div>
+                  <label class="tog"><input type="checkbox" id="code-abstractions"><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Reference file + line numbers</p><p class="toggle-row-desc">Pin every finding to specific code location</p></div>
+                  <label class="tog"><input type="checkbox" id="code-refs" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+              </div></div>
+            </div>
+          </div>
+
+          <div id="settings-selfcritique" class="skill-settings-panel" style="display:none">
+            <p style="font-size:.875rem;color:var(--white);line-height:1.6;margin-bottom:1.25rem">Configure the self-critique loop — Claude generates, evaluates, then refines its own response.</p>
+            <div class="accordion open">
+              <button class="acc-head">Critique Settings <svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="acc-body"><div class="acc-inner">
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Critique for clarity</p><p class="toggle-row-desc">Flag unclear or ambiguous sections</p></div>
+                  <label class="tog"><input type="checkbox" id="sc-clarity" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Critique for completeness</p><p class="toggle-row-desc">Identify missing information or coverage gaps</p></div>
+                  <label class="tog"><input type="checkbox" id="sc-completeness" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Critique for accuracy</p><p class="toggle-row-desc">Check claims for potential errors</p></div>
+                  <label class="tog"><input type="checkbox" id="sc-accuracy" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Critique for actionability</p><p class="toggle-row-desc">Are recommendations specific and implementable?</p></div>
+                  <label class="tog"><input type="checkbox" id="sc-action"><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Show [Draft] / [Critique] / [Revised] labels</p><p class="toggle-row-desc">Visible section labels in the response</p></div>
+                  <label class="tog"><input type="checkbox" id="sc-labels" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+              </div></div>
+            </div>
+          </div>
+
+          <div id="settings-citation" class="skill-settings-panel" style="display:none">
+            <p style="font-size:.875rem;color:var(--white);line-height:1.6;margin-bottom:1.25rem">Configure strict citation mode to eliminate hallucination in document-based research.</p>
+            <div class="accordion open">
+              <button class="acc-head">Citation Settings <svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="acc-body"><div class="acc-inner">
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Quote source passages</p><p class="toggle-row-desc">Include direct quotes for every factual claim</p></div>
+                  <label class="tog"><input type="checkbox" id="cit-quote" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Cite document name + section</p><p class="toggle-row-desc">Reference exactly where information comes from</p></div>
+                  <label class="tog"><input type="checkbox" id="cit-source" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">Explicit gaps statement</p><p class="toggle-row-desc">State clearly when documents don't cover something</p></div>
+                  <label class="tog"><input type="checkbox" id="cit-gaps" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-row-info"><p class="toggle-row-label">No outside knowledge</p><p class="toggle-row-desc">Block Claude from drawing on training data beyond docs</p></div>
+                  <label class="tog"><input type="checkbox" id="cit-nooutside" checked><span class="tog-track"></span><span class="tog-thumb"></span></label>
+                </div>
+              </div></div>
+            </div>
+          </div>
+
+          <div class="step-footer">
+            <button class="step-back" aria-label="Previous step">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              Back
+            </button>
+            <button class="btn btn-primary btn-sm" id="skill-settings-next">
+              Continue
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── STEP 4: GENERATE ── -->
+        <div class="step-panel" data-step="4">
+          <p class="step-label">Step 4 of 4</p>
+          <h2 class="step-title">Generate Skill Prompt</h2>
+          <p style="font-size:.875rem;color:var(--white);line-height:1.6;margin-bottom:1.75rem">Your Claude skill prompt is ready to assemble. Click Generate to build it — then copy and paste directly into Claude.</p>
+
+          <div id="skill-summary" style="padding:1rem 1.25rem;background:var(--grey-800);border:1px solid var(--grey-700);border-radius:var(--r-sm);margin-bottom:1.5rem;font-family:var(--font-mono);font-size:.6875rem;color:var(--white);line-height:1.8"></div>
+
+          <button class="btn btn-primary" id="skill-generate-btn" style="width:100%;justify-content:center">
+            Generate Skill Prompt
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+
+          <div class="step-footer">
+            <button class="step-back" aria-label="Previous step">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              Back
+            </button>
+            <p style="font-family:var(--font-mono);font-size:.6875rem;color:var(--white)">ready to generate</p>
+          </div>
+        </div>
+
+      </div><!-- /wizard col -->
+
+      <!-- RIGHT: OUTPUT -->
+      <div class="builder-output-col">
+        <div class="output-panel" role="region" aria-label="Generated skill prompt">
+          <div class="output-bar">
+            <span class="output-bar-label">skill prompt output</span>
+            <div class="output-bar-actions">
+              <button class="out-btn" id="skill-copy-btn">Copy</button>
+              <button class="out-btn" id="skill-reset-btn">Reset</button>
+            </div>
+          </div>
+          <div class="output-body" id="skill-output-body">
+            <div class="out-placeholder">
+              Select a skill and configure it,<br>then click Generate.
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill info card — updates per selection -->
+        <div id="skill-info-card" style="margin-top:1.5rem;padding:1.5rem;border:1px solid var(--grey-700);border-radius:var(--r-md);display:none">
+          <p style="font-family:var(--font-mono);font-size:.5625rem;color:var(--accent);letter-spacing:.18em;text-transform:uppercase;margin-bottom:.5rem" id="skill-info-category"></p>
+          <h3 style="font-weight:700;font-size:1.125rem;letter-spacing:-.02em;margin-bottom:.75rem" id="skill-info-name"></h3>
+          <p style="font-size:.875rem;color:var(--white);line-height:1.65;margin-bottom:1rem" id="skill-info-desc"></p>
+          <div style="display:flex;flex-wrap:wrap;gap:.375rem" id="skill-info-tags"></div>
+        </div>
+      </div>
+
+    </div><!-- /builder-layout -->
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <a href="index.html" class="footer-logo">the ai <span>workshop</span></a>
+    <div class="footer-right">
+      <nav aria-label="Footer navigation"><ul class="footer-nav" role="list">
+        <li><a href="learn.html" data-shuffle>learn</a></li><li><a href="library.html" data-shuffle>library</a></li><li><a href="builder.html" data-shuffle>prompt builder</a></li><li><a href="skills.html" data-shuffle>claude skills builder</a></li>
+      </ul></nav>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="nav-github" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>if(typeof pdfjsLib!=='undefined')pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
+  <script src="main.js"></script>
+</body>
+</html>

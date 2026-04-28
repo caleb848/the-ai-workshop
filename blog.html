@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — The AI Workshop</title>
+  <meta name="description" content="Deep dives, model comparisons, technique breakdowns, and field reports from practitioners using AI at scale.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="blog">
+
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">the ai <span>workshop</span></a>
+    <ul class="nav-links" role="list">
+      <li><a href="learn.html" data-shuffle>learn</a></li>
+      <li><a href="library.html" data-shuffle>library</a></li>
+      <li><a href="builder.html" data-shuffle>prompt builder</a></li>
+      <li><a href="skills.html" data-shuffle>skills</a></li>
+      
+    </ul>
+    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="nav-github" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+    <button class="nav-menu-btn" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+  </nav>
+
+  <div class="nav-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <button class="nav-overlay-close" aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <a href="learn.html">learn</a><a href="library.html">library</a><a href="builder.html">prompt builder</a><a href="skills.html">skills</a>
+  </div>
+
+  <main class="page">
+
+    <!-- HERO -->
+    <header class="blog-hero" aria-labelledby="blog-heading">
+      <p class="section-eyebrow reveal">the workshop journal</p>
+      <h1 class="section-title reveal" id="blog-heading">Field Notes<br>&amp; Deep Dives</h1>
+      <p class="section-lead reveal" style="margin-top:1.25rem;">Technique breakdowns, model comparisons, and dispatches from people building seriously with AI.</p>
+    </header>
+
+    <!-- FEATURED ARTICLE -->
+    <section class="blog-featured reveal" aria-label="Featured article">
+      <div class="blog-feat-visual" aria-hidden="true">
+        <div class="blog-feat-accent"></div>
+        <span class="blog-feat-gfx">XML</span>
+      </div>
+      <div class="blog-feat-content">
+        <div class="blog-meta">
+          <time class="blog-date" datetime="2026-04-20">Apr 20, 2026</time>
+          <span class="blog-cat bcat-technique">Technique</span>
+        </div>
+        <h2 class="blog-feat-title">Why XML Prompts<br>Outperform Everything Else<br>for Claude</h2>
+        <p class="blog-feat-excerpt">After running 400+ comparative tests, the data is unambiguous: XML-structured prompts consistently outperform their unstructured equivalents for Claude — sometimes by a factor of 3. Here's the mechanism, the evidence, and the exact template to use.</p>
+        <a href="blog-xml-prompts.html" class="btn btn-primary">
+          read article
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ARTICLE LIST -->
+    <section class="blog-list" aria-label="Article list">
+
+      <a href="blog-10-mistakes.html" class="blog-item reveal" aria-label="The 10 Prompting Mistakes That Kill Output Quality">
+        <div>
+          <div class="blog-meta" style="margin-bottom:.375rem;">
+            <time class="blog-date" datetime="2026-04-15">Apr 15, 2026</time>
+            <span class="blog-cat bcat-technique">Technique</span>
+          </div>
+          <h2 class="blog-item-title">The 10 Prompting Mistakes That Kill Output Quality</h2>
+          <p class="blog-item-excerpt">These aren't obvious beginner errors — they're the subtle patterns that even experienced users fall into. Identifying and eliminating them is the fastest way to level up your outputs.</p>
+        </div>
+        <div class="blog-sidebar-meta">
+          <svg class="blog-item-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
+      </a>
+
+      <a href="blog-benchmark.html" class="blog-item reveal" aria-label="Claude vs. ChatGPT vs. Grok: An Honest 2026 Benchmark">
+        <div>
+          <div class="blog-meta" style="margin-bottom:.375rem;">
+            <time class="blog-date" datetime="2026-04-10">Apr 10, 2026</time>
+            <span class="blog-cat bcat-model">Model Comparison</span>
+          </div>
+          <h2 class="blog-item-title">Claude vs. ChatGPT vs. Grok: An Honest 2026 Benchmark</h2>
+          <p class="blog-item-excerpt">We ran 200 standardized prompts across 8 task categories. The winner varies significantly by task type — and the results will surprise you. No sponsored bias, just data.</p>
+        </div>
+        <div class="blog-sidebar-meta">
+          <svg class="blog-item-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
+      </a>
+
+      <a href="blog-multi-agent.html" class="blog-item reveal" aria-label="How to Build a Multi-Agent Research Pipeline in 30 Minutes">
+        <div>
+          <div class="blog-meta" style="margin-bottom:.375rem;">
+            <time class="blog-date" datetime="2026-04-05">Apr 5, 2026</time>
+            <span class="blog-cat bcat-tutorial">Tutorial</span>
+          </div>
+          <h2 class="blog-item-title">How to Build a Multi-Agent Research Pipeline in 30 Minutes</h2>
+          <p class="blog-item-excerpt">A step-by-step walkthrough of a 4-agent research system: a Planner, a Researcher, a Synthesizer, and a Critic. No code required — built entirely with prompt engineering.</p>
+        </div>
+        <div class="blog-sidebar-meta">
+          <svg class="blog-item-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
+      </a>
+
+      <a href="blog-enterprise.html" class="blog-item reveal" aria-label="The Anatomy of a $10M Prompt: How Enterprises Are Using Claude">
+        <div>
+          <div class="blog-meta" style="margin-bottom:.375rem;">
+            <time class="blog-date" datetime="2026-03-28">Mar 28, 2026</time>
+            <span class="blog-cat bcat-analysis">Analysis</span>
+          </div>
+          <h2 class="blog-item-title">The Anatomy of a $10M Prompt: How Enterprises Are Using Claude</h2>
+          <p class="blog-item-excerpt">We analyzed prompt patterns from 12 enterprise deployments and found 5 structural elements that appear in every high-value implementation. Here's what separates a $100/month hobby from a production system.</p>
+        </div>
+        <div class="blog-sidebar-meta">
+          <svg class="blog-item-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
+      </a>
+
+      <a href="blog-cot-vs-tot.html" class="blog-item reveal" aria-label="Chain-of-Thought vs. Tree-of-Thought: When to Use Which">
+        <div>
+          <div class="blog-meta" style="margin-bottom:.375rem;">
+            <time class="blog-date" datetime="2026-03-20">Mar 20, 2026</time>
+            <span class="blog-cat bcat-technique">Technique</span>
+          </div>
+          <h2 class="blog-item-title">Chain-of-Thought vs. Tree-of-Thought: When to Use Which</h2>
+          <p class="blog-item-excerpt">CoT is famous, but Tree-of-Thought outperforms it on planning, creative problem-solving, and any task that benefits from exploring multiple solution paths simultaneously. Here's the framework for choosing.</p>
+        </div>
+        <div class="blog-sidebar-meta">
+          <svg class="blog-item-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
+      </a>
+
+      <a href="blog-prompt-library-case-study.html" class="blog-item reveal" aria-label="The Prompt Library That Cut Our Content Team's Time in Half">
+        <div>
+          <div class="blog-meta" style="margin-bottom:.375rem;">
+            <time class="blog-date" datetime="2026-03-14">Mar 14, 2026</time>
+            <span class="blog-cat bcat-tool">Tool</span>
+          </div>
+          <h2 class="blog-item-title">The Prompt Library That Cut Our Content Team's Time in Half</h2>
+          <p class="blog-item-excerpt">A real-world case study: how a 6-person content team systematized their AI workflows, built a shared prompt library, and reduced time-per-article by 52% without sacrificing quality.</p>
+        </div>
+        <div class="blog-sidebar-meta">
+          <svg class="blog-item-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
+      </a>
+
+      <a href="blog-grok.html" class="blog-item reveal" aria-label="Grok's Secret Advantage: Why It Dominates for Real-Time Research">
+        <div>
+          <div class="blog-meta" style="margin-bottom:.375rem;">
+            <time class="blog-date" datetime="2026-03-07">Mar 7, 2026</time>
+            <span class="blog-cat bcat-model">Model Guide</span>
+          </div>
+          <h2 class="blog-item-title">Grok's Secret Advantage: Why It Dominates for Real-Time Research</h2>
+          <p class="blog-item-excerpt">Most people use Grok like ChatGPT. That's wrong. Grok's real-time data access combined with its direct, unfiltered style creates a completely different use-case profile — and specific prompt patterns that unlock it.</p>
+        </div>
+        <div class="blog-sidebar-meta">
+          <svg class="blog-item-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
+      </a>
+
+      <a href="blog-skill-stack.html" class="blog-item reveal" aria-label="Prompt Engineering Is Not a Job Title — It's a Skill Stack">
+        <div>
+          <div class="blog-meta" style="margin-bottom:.375rem;">
+            <time class="blog-date" datetime="2026-02-28">Feb 28, 2026</time>
+            <span class="blog-cat bcat-analysis">Opinion</span>
+          </div>
+          <h2 class="blog-item-title">Prompt Engineering Is Not a Job Title — It's a Skill Stack</h2>
+          <p class="blog-item-excerpt">The people who will thrive in the AI era aren't "prompt engineers" — they're domain experts who can also engineer prompts. The distinction matters more than you think.</p>
+        </div>
+        <div class="blog-sidebar-meta">
+          <svg class="blog-item-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
+      </a>
+
+    </section><!-- /blog-list -->
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <a href="index.html" class="footer-logo">the ai <span>workshop</span></a>
+    <p class="footer-tag">built for prompt engineers, by prompt engineers</p>
+    <div class="footer-right">
+      <nav aria-label="Footer navigation"><ul class="footer-nav" role="list">
+        <li><a href="learn.html" data-shuffle>learn</a></li><li><a href="library.html" data-shuffle>library</a></li><li><a href="builder.html" data-shuffle>prompt builder</a></li><li><a href="skills.html" data-shuffle>skills</a></li>
+      </ul></nav>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="nav-github" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Prompt Library That Cut Our Content Team's Time in Half — The AI Workshop</title>
+  <meta name="description" content="A real case study: how a 6-person content team built a structured prompt library, standardized 5 core prompts, and reduced production time by 52%.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="blog">
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">the ai <span>workshop</span></a>
+    <ul class="nav-links" role="list">
+      <li><a href="learn.html" data-shuffle>learn</a></li><li><a href="library.html" data-shuffle>library</a></li><li><a href="builder.html" data-shuffle>prompt builder</a></li><li><a href="skills.html" data-shuffle>claude skills builder</a></li>
+    </ul>
+    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="nav-github" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+    <button class="nav-menu-btn" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+  </nav>
+  <div class="nav-overlay" role="dialog" aria-modal="true"><button class="nav-overlay-close" aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button><a href="learn.html">learn</a><a href="library.html">library</a><a href="builder.html">prompt builder</a><a href="skills.html">claude skills builder</a></div>
+
+  <main class="page">
+    <header class="article-hero reveal">
+      <a href="blog.html" class="article-back"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> back to blog</a>
+      <div class="article-meta">
+        <time class="blog-date" datetime="2026-03-14">Mar 14, 2026</time>
+        <span class="blog-cat bcat-tool">Tool</span>
+        <span class="blog-date">8 min read</span>
+      </div>
+      <h1>The Prompt Library That Cut Our Content Team's Time in Half</h1>
+      <p class="article-hero-lead">Six writers. Fourteen content types. Zero shared standards. Here's how we went from chaos to a structured prompt library that reduced content production time by 52% in eight weeks — and what we built to get there.</p>
+    </header>
+
+    <div class="article-layout">
+      <article class="article-body">
+
+        <p>In October 2025, our content team was producing good work slowly. We had six writers, each doing excellent individual writing, all using AI completely differently. One writer had a detailed system prompt she'd refined over months. Another was writing one-line requests and editing heavily. Two were barely using AI at all because the outputs felt too generic to be worth the editing time.</p>
+
+        <p>The quality variance was visible in the output. More critically, the time variance was unsustainable. Some pieces were taking 3 hours to produce; similar pieces were taking 7. We couldn't scale, we couldn't forecast, and new writers had no ramp path.</p>
+
+        <p>We spent eight weeks building a prompt library. Here's the exact architecture and what changed.</p>
+
+        <h2 id="before-state">The Before State: What Ad Hoc Looks Like</h2>
+
+        <p>Before we had any structured library, each writer maintained their own prompts — or more precisely, didn't. The actual state of the team's AI usage was:</p>
+
+        <ul>
+          <li>Three writers kept a personal Notion doc of prompts they'd found useful, none of which were shared</li>
+          <li>Two writers improvised from scratch every time, rarely saving anything</li>
+          <li>One writer had a 1,200-word system prompt she used for everything, which worked well for her content type but produced poor results on others'</li>
+        </ul>
+
+        <p>When we audited a month of content production, we found that writers were spending an average of 47 minutes per piece just on prompt iteration — writing a prompt, getting a mediocre output, revising the prompt, trying again. That iteration time was almost entirely wasted work. Someone on the team had already solved that exact problem for that exact content type — the solution just wasn't shared.</p>
+
+        <div class="article-callout">
+          <p class="article-callout-label">The core problem</p>
+          <p>Ad hoc prompting is effectively burning the solution every time you find one. A prompt library is a mechanism for keeping and reusing good solutions instead of re-deriving them constantly.</p>
+        </div>
+
+        <h2 id="library-architecture">The Library Architecture</h2>
+
+        <p>We built the library in Notion with a simple schema. Each prompt entry contains: a name following the convention <code>[ContentType]-[UseCase]-v[Version]</code>, the full prompt text, the intended model and temperature setting, a sample output, quality notes from the writer who owns it, and a "last validated" date.</p>
+
+        <p>We organized entries into four categories that map to our actual workflow:</p>
+
+        <ul>
+          <li><strong>Research prompts</strong> — for building source material, competitive analysis, topic exploration</li>
+          <li><strong>Draft prompts</strong> — for generating first drafts from briefs or outlines</li>
+          <li><strong>Refinement prompts</strong> — for improving tone, tightening arguments, adjusting reading level</li>
+          <li><strong>Repurposing prompts</strong> — for converting finished pieces into other formats (LinkedIn posts, email sequences, slide decks)</li>
+        </ul>
+
+        <p>The versioning convention mattered more than we expected. When someone improves a prompt, they save a new version rather than overwriting — so we can see the evolution, understand why changes were made, and roll back if a new version produces worse results for a specific use case.</p>
+
+        <h2 id="five-core-prompts">The 5 Core Prompts We Standardized</h2>
+
+        <p>After cataloguing everything in the team's various personal collections and running a usage-frequency analysis, we identified five prompts that covered roughly 70% of our weekly production volume.</p>
+
+        <p><strong>1. Blog-Draft-FromBrief-v3:</strong> Takes a 200-500 word brief including audience, angle, key claims, and desired outcome, and generates a full draft with a specific structural pattern we defined (hook, context, three supporting sections, actionable close). This is now our most-used prompt by a wide margin.</p>
+
+        <p><strong>2. BlogPost-SEO-Meta-v2:</strong> Takes a finished draft and produces the SEO title (with character count targeting), meta description, URL slug recommendation, and three secondary title options. Eliminated an entire step that was previously done manually or inconsistently.</p>
+
+        <p><strong>3. Research-CompetitorContent-v2:</strong> Given a topic and a list of URLs to treat as competitor examples, analyzes the gaps, angles they haven't covered, and the strongest take we could offer that's genuinely differentiated. This one has the longest prompt — about 400 words — but the output quality justifies it.</p>
+
+        <p><strong>4. Repurpose-BlogToLinkedIn-v4:</strong> The most-iterated prompt in the library, now on its fourth version. Converts a blog post into three LinkedIn post variations — one insight-focused, one narrative, one data-driven — each under 250 words with appropriate formatting. V1 produced outputs that felt machine-written; V4 produces outputs our social team actually uses.</p>
+
+        <p><strong>5. Refinement-VoiceCheck-v2:</strong> Takes a draft and our brand voice guide (injected as context) and returns specific edits with explanations — not a rewrite, but annotated suggestions. This was a collaborative build with our editor, who defined the exact criteria the prompt evaluates against.</p>
+
+        <div class="article-code"><span class="article-code-label">naming convention used</span>[ContentType]-[UseCase]-v[Version]
+
+Examples:
+  Blog-Draft-FromBrief-v3
+  BlogPost-SEO-Meta-v2
+  Research-CompetitorContent-v2
+  Repurpose-BlogToLinkedIn-v4
+  Refinement-VoiceCheck-v2
+
+Rules:
+  - Never overwrite a version — always increment
+  - Owner's name in the notes field, not the title
+  - "Last validated" date updates when someone uses and confirms quality
+  - Deprecate (don't delete) versions that are superseded</div>
+
+        <h2 id="results">The Results: 8 Weeks Later</h2>
+
+        <p>We measured production time before and after across 200 pieces. The numbers were cleaner than we expected:</p>
+
+        <ul>
+          <li>Average production time dropped from 4.8 hours per piece to 2.3 hours — a 52% reduction</li>
+          <li>Prompt iteration time (the wasted re-prompting work) dropped from 47 minutes to under 8 minutes per piece</li>
+          <li>New writer ramp time dropped from 6 weeks to 2 weeks — new hires had working prompts from day one</li>
+          <li>Editor revision rounds dropped from an average of 2.4 to 1.1 — quality consistency improved</li>
+        </ul>
+
+        <p>The quality improvement was harder to quantify but visible. When every writer is using the same voice-check prompt against the same brand voice criteria, the output consistency across the team increases measurably. Our content now reads like it came from one editorial voice rather than six individual ones.</p>
+
+        <div class="article-callout">
+          <p class="article-callout-label">Unexpected benefit</p>
+          <p>The prompt library became our onboarding document. New hires don't just learn what to produce — they learn how to produce it. The prompts encode the team's accumulated quality knowledge in a form that's immediately actionable.</p>
+        </div>
+
+        <h2 id="what-to-build-first">What to Build First</h2>
+
+        <p>If you're starting from zero, don't try to document everything at once. Start with the single highest-frequency task your team does repeatedly. Figure out the best prompt for that task. Document it with a sample output. Share it. Get feedback. Iterate to v2.</p>
+
+        <p>Do that five times and you have the foundation of a real library. The value compounds quickly — each standardized prompt removes a category of inconsistency from your output, which reduces editing overhead, which frees time for more iteration.</p>
+
+        <p>The tool doesn't matter much. Notion, Airtable, a shared Google Doc — the architecture matters more than the platform. What matters is: every entry has a name, the full prompt, a sample output, and ownership. Without those four elements, the library will degrade into an unusable pile within a month.</p>
+
+        <hr class="article-divider">
+        <p style="font-size:.875rem;color:var(--white)">Tagged: Prompt Library · Workflow · Content · Case Study · Team</p>
+
+      </article>
+
+      <aside class="article-sidebar">
+        <p class="article-toc-label">In this article</p>
+        <nav class="article-toc" aria-label="Table of contents">
+          <a href="#before-state">The Before State</a>
+          <a href="#library-architecture">The Library Architecture</a>
+          <a href="#five-core-prompts">The 5 Core Prompts</a>
+          <a href="#results">The Results</a>
+          <a href="#what-to-build-first">What to Build First</a>
+        </nav>
+        <div class="article-cta">
+          <p class="article-cta-label">Start your library</p>
+          <p>Build and save structured prompts with the Prompt Builder — your personal, shareable library starts here.</p>
+          <a href="builder.html" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;">Open Builder</a>
+        </div>
+      </aside>
+    </div>
+
+    <section class="article-related">
+      <p class="section-eyebrow">keep reading</p>
+      <h2 class="section-title" style="font-size:clamp(2rem,4vw,3.5rem)">Related articles</h2>
+      <div class="article-related-grid">
+        <a href="blog-enterprise.html" class="related-card"><span class="blog-cat bcat-analysis" style="display:inline-block;margin-bottom:.75rem">Analysis</span><h3>The Anatomy of a $10M Prompt</h3><p>Five structural patterns in every high-value enterprise Claude deployment.</p></a>
+        <a href="blog-xml-prompts.html" class="related-card"><span class="blog-cat bcat-technique" style="display:inline-block;margin-bottom:.75rem">Technique</span><h3>Why XML Prompts Outperform Everything Else for Claude</h3><p>The structural mechanics behind Claude's best-performing prompt format.</p></a>
+        <a href="blog-skill-stack.html" class="related-card"><span class="blog-cat bcat-analysis" style="display:inline-block;margin-bottom:.75rem">Opinion</span><h3>Prompt Engineering Is Not a Job Title</h3><p>The people who thrive are domain experts who can also engineer prompts.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <a href="index.html" class="footer-logo">the ai <span>workshop</span></a>
+    <p class="footer-tag">built for prompt engineers, by prompt engineers</p>
+    <div class="footer-right">
+      <nav aria-label="Footer navigation"><ul class="footer-nav" role="list"><li><a href="learn.html" data-shuffle>learn</a></li><li><a href="library.html" data-shuffle>library</a></li><li><a href="builder.html" data-shuffle>prompt builder</a></li><li><a href="skills.html" data-shuffle>claude skills builder</a></li></ul></nav>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="nav-github" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+    </div>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

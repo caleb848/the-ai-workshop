@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Library — The AI Workshop</title>
+  <meta name="description" content="500+ curated, battle-tested AI prompts across 8 categories. Free to use, fork, and deploy for Claude, ChatGPT, and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="library">
+
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">the ai <span>workshop</span></a>
+    <ul class="nav-links" role="list">
+      <li><a href="learn.html" data-shuffle>learn</a></li>
+      <li><a href="library.html" class="active">library</a></li>
+      <li><a href="builder.html" data-shuffle>prompt builder</a></li>
+      <li><a href="skills.html" data-shuffle>claude skills builder</a></li>
+      
+    </ul>
+    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="nav-github" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+    <button class="nav-menu-btn" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+  </nav>
+
+  <div class="nav-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <button class="nav-overlay-close" aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <a href="learn.html">learn</a><a href="library.html">library</a><a href="builder.html">prompt builder</a><a href="skills.html">claude skills builder</a>
+  </div>
+
+  <main class="page">
+
+    <!-- HERO -->
+    <header class="library-hero" aria-labelledby="library-heading">
+      <div>
+        <p class="section-eyebrow reveal">curated collection</p>
+        <h1 class="section-title reveal" id="library-heading">Prompt<br>Library</h1>
+        <div class="library-search reveal" role="search">
+          <svg class="library-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="search" id="library-search" placeholder="Search 500+ prompts…" autocomplete="off" aria-label="Search prompts">
+        </div>
+      </div>
+      <div class="reveal" style="text-align:right;">
+        <span class="library-count" id="prompt-count" aria-live="polite">550 prompts</span>
+        <p style="font-family:var(--font-mono);font-size:.625rem;color:var(--white);letter-spacing:.1em;margin-top:.375rem;">free to use · no signup</p>
+      </div>
+    </header>
+
+    <!-- FILTERS -->
+    <div class="library-filters" role="group" aria-label="Filter by category">
+      <button class="filter-chip active" data-cat="all">All</button>
+      <button class="filter-chip" data-cat="business">Business &amp; Strategy</button>
+      <button class="filter-chip" data-cat="marketing">Marketing &amp; Sales</button>
+      <button class="filter-chip" data-cat="writing">Writing &amp; Content</button>
+      <button class="filter-chip" data-cat="code">Code &amp; Dev</button>
+      <button class="filter-chip" data-cat="research">Research &amp; Analysis</button>
+      <button class="filter-chip" data-cat="personal">Personal Growth</button>
+      <button class="filter-chip" data-cat="productivity">Productivity</button>
+      <button class="filter-chip" data-cat="ai">AI &amp; Prompting</button>
+    </div>
+
+    <!-- GRID — rendered from prompts-data.js -->
+    <section class="library-grid" id="library-grid" aria-label="Prompt library grid" role="list">
+    </section><!-- /library-grid -->
+
+  </main>
+
+  <!-- PROMPT MODAL -->
+  <div class="modal-scrim" id="prompt-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="modal-title" style="font-weight:700;font-size:1.25rem;letter-spacing:-.025em;"></h2>
+        <button class="modal-close-btn" aria-label="Close prompt">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="font-family:var(--font-mono);font-size:.625rem;color:var(--white);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.875rem;">Prompt Text</p>
+        <pre class="modal-prompt" id="modal-prompt"></pre>
+        <div class="modal-actions">
+          <button class="btn btn-ghost btn-sm" id="modal-builder">Use in Builder</button>
+          <button class="btn btn-primary btn-sm" id="modal-copy">Copy Prompt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer" role="contentinfo">
+    <a href="index.html" class="footer-logo">the ai <span>workshop</span></a>
+    <div class="footer-right">
+      <nav aria-label="Footer navigation"><ul class="footer-nav" role="list">
+        <li><a href="learn.html" data-shuffle>learn</a></li><li><a href="library.html" data-shuffle>library</a></li><li><a href="builder.html" data-shuffle>prompt builder</a></li><li><a href="skills.html" data-shuffle>claude skills builder</a></li>
+      </ul></nav>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="nav-github" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="prompts-data.js"></script>
+  <script>
+  (function renderLibrary() {
+    var grid = document.getElementById('library-grid');
+    if (!grid || typeof PROMPTS === 'undefined') return;
+
+    var catNames = {
+      business: 'Business &amp; Strategy',
+      marketing: 'Marketing &amp; Sales',
+      writing: 'Writing &amp; Content',
+      code: 'Code &amp; Dev',
+      research: 'Research &amp; Analysis',
+      personal: 'Personal Growth',
+      productivity: 'Productivity',
+      ai: 'AI &amp; Prompting',
+      'cross-category': 'Cross-Category',
+    };
+
+    var svgArrow = '<svg class="prompt-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>';
+
+    function esc(s) {
+      return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    var frag = document.createDocumentFragment();
+
+    PROMPTS.forEach(function(p) {
+      var catName = catNames[p.category] || p.category;
+      var article = document.createElement('article');
+      article.className = 'prompt-card';
+      article.setAttribute('role', 'listitem');
+      article.setAttribute('tabindex', '0');
+      article.setAttribute('data-cat', p.category);
+      article.setAttribute('data-prompt', p.promptText);
+      article.innerHTML =
+        '<div class="prompt-card-top-line" aria-hidden="true"></div>' +
+        '<p class="prompt-cat">' + catName + '</p>' +
+        '<h3 class="prompt-title">' + esc(p.title) + '</h3>' +
+        '<p class="prompt-desc">' + esc(p.useCase) + '</p>' +
+        '<div class="prompt-footer">' +
+          '<div class="prompt-tags"><span class="ptag">' + esc(p.difficulty) + '</span></div>' +
+          svgArrow +
+        '</div>';
+      frag.appendChild(article);
+    });
+
+    grid.appendChild(frag);
+  })();
+  </script>
+  <script src="main.js"></script>
+</body>
+</html>

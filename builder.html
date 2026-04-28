@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Prompt Builder — The AI Workshop</title>
+  <meta name="description" content="Build production-grade AI prompts in seconds. Our 8-step wizard configures role, context, style, format, and advanced modifiers for any LLM.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="builder">
+
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">the ai <span>workshop</span></a>
+    <ul class="nav-links" role="list">
+      <li><a href="learn.html" data-shuffle>learn</a></li>
+      <li><a href="library.html" data-shuffle>library</a></li>
+      <li><a href="builder.html" class="active">prompt builder</a></li>
+      <li><a href="skills.html" data-shuffle>claude skills builder</a></li>
+      
+    </ul>
+    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="nav-github" aria-label="GitHub">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+    </a>
+    <button class="nav-menu-btn" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </nav>
+
+  <div class="nav-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <button class="nav-overlay-close" aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <a href="learn.html">learn</a><a href="library.html">library</a><a href="builder.html">prompt builder</a><a href="skills.html">claude skills builder</a>
+  </div>
+
+  <main class="page">
+
+    <!-- HERO -->
+    <header class="builder-hero" aria-labelledby="builder-heading">
+      <p class="section-eyebrow reveal">interactive tool</p>
+      <h1 class="section-title reveal" id="builder-heading">AI Prompt<br>Builder</h1>
+      <p class="builder-hero-sub reveal">Construct production-grade prompts in seconds. Configure model, role, style, format, and advanced modifiers through an 8-step wizard.</p>
+    </header>
+
+    <!-- WIZARD LAYOUT -->
+    <div class="builder-layout">
+
+      <!-- LEFT: WIZARD -->
+      <div class="builder-wizard-col" role="form" aria-label="Prompt builder wizard">
+
+        <!-- Progress bar -->
+        <div class="progress-bar" role="progressbar" aria-label="Step progress" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1">
+          <div class="prog-seg current" data-seg="1" title="Step 1: Target Model"></div>
+          <div class="prog-seg" data-seg="2" title="Step 2: Expert Role"></div>
+          <div class="prog-seg" data-seg="3" title="Step 3: Style"></div>
+          <div class="prog-seg" data-seg="4" title="Step 4: Context"></div>
+          <div class="prog-seg" data-seg="5" title="Step 5: Task"></div>
+          <div class="prog-seg" data-seg="6" title="Step 6: Output Format"></div>
+          <div class="prog-seg" data-seg="7" title="Step 7: Modifiers"></div>
+          <div class="prog-seg" data-seg="8" title="Step 8: Generate"></div>
+        </div>
+
+        <!-- ── STEP 1: MODEL ── -->
+        <div class="step-panel is-active" data-step="1">
+          <p class="step-label">Step 1 of 8</p>
+          <h2 class="step-title">Target Model</h2>
+          <div class="model-grid" role="radiogroup" aria-label="Select AI model">
+            <button class="model-btn" data-model="Claude" role="radio" aria-checked="false">
+              Claude
+              <span class="model-tip">Best for XML prompts, complex reasoning &amp; long documents</span>
+            </button>
+            <button class="model-btn" data-model="ChatGPT" role="radio" aria-checked="false">
+              ChatGPT
+              <span class="model-tip">Versatile — strong at code, creative writing &amp; dialogue</span>
+            </button>
+            <button class="model-btn" data-model="Grok" role="radio" aria-checked="false">
+              Grok
+              <span class="model-tip">Real-time X/web data, direct &amp; unfiltered responses</span>
+            </button>
+            <button class="model-btn" data-model="Kimi" role="radio" aria-checked="false">
+              Kimi
+              <span class="model-tip">128k context, excellent for long docs &amp; deep analysis</span>
+            </button>
+            <button class="model-btn" data-model="DeepSeek" role="radio" aria-checked="false">
+              DeepSeek
+              <span class="model-tip">Strong at math, code &amp; step-by-step reasoning chains</span>
+            </button>
+            <button class="model-btn" data-model="Qwen" role="radio" aria-checked="false">
+              Qwen
+              <span class="model-tip">Multilingual powerhouse, strong code &amp; structured output</span>
+            </button>
+            <button class="model-btn" data-model="Gemini" role="radio" aria-checked="false" style="grid-column:span 3">
+              Gemini
+              <span class="model-tip">Google's multimodal flagship — excels at code, reasoning &amp; long context (1M tokens)</span>
+            </button>
+          </div>
+          <div class="step-footer">
+            <button class="step-back" disabled aria-label="Previous step">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              Back
+            </button>
+            <p style="font-family:var(--font-mono);font-size:.6875rem;color:var(--white)">click a model to continue</p>
+          </div>
+        </div>
+
+        <!-- ── STEP 2: ROLE ── -->
+        <div class="step-panel" data-step="2">
+          <p class="step-label">Step 2 of 8</p>
+          <h2 class="step-title">Expert Role</h2>
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="search" id="role-search" placeholder="Search roles…" autocomplete="off" aria-label="Search roles">
+          </div>
+          <div class="role-cats" role="group" aria-label="Filter by category">
+            <button class="cat-btn active" data-cat="All">All</button>
+            <button class="cat-btn" data-cat="Featured">⭐ Popular</button>
+            <button class="cat-btn" data-cat="AI &amp; Tech">AI &amp; Tech</button>
+            <button class="cat-btn" data-cat="Business">Business</button>
+            <button class="cat-btn" data-cat="Marketing">Marketing</button>
+            <button class="cat-btn" data-cat="Creative">Creative</button>
+            <button class="cat-btn" data-cat="Education">Education</button>
+            <button class="cat-btn" data-cat="Writing">Writing</button>
+            <button class="cat-btn" data-cat="Research">Research</button>
+            <button class="cat-btn" data-cat="Finance">Finance</button>
+            <button class="cat-btn" data-cat="Legal">Legal</button>
+            <button class="cat-btn" data-cat="Health">Health</button>
+            <button class="cat-btn" data-cat="Sales">Sales</button>
+            <button class="cat-btn" data-cat="Real Estate">Real Estate</button>
+            <button class="cat-btn" data-cat="Productivity">Productivity</button>
+          </div>
+          <div class="role-list" id="role-list" role="listbox" aria-label="Available roles"></div>
+          <div class="custom-role-field">
+            <input type="text" id="custom-role" placeholder="Or type a custom role…" autocomplete="off" aria-label="Custom role">
+          </div>
+          <div class="step-footer">
+            <button class="step-back" aria-label="Previous step">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              Back
+            </button>
+            <button class="btn btn-primary btn-sm" id="role-next">
+              Continue
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── STEP 3: STYLE ── -->
+        <div class="step-panel" data-step="3">
+          <p class="step-label">Step 3 of 8</p>
+          <h2 class="step-title">Communication Style</h2>
+          <div class="style-grid" role="radiogroup" aria-label="Select communication style">
+            <button class="style-card" data-style="direct" role="radio" aria-checked="false">
+              <span class="style-card-icon" aria-hidden="true">⚡</span>
+              <span class="style-card-name">Direct &amp; Concise</span>
+              <span class="style-card-desc">No preamble. No filler. Straight to the answer.</span>
+            </button>
+            <button class="style-card" data-style="analytical" role="radio" aria-checked="false">
+              <span class="style-card-icon" aria-hidden="true">🔬</span>
+              <span class="style-card-name">Deeply Analytical</span>
+              <span class="style-card-desc">First-principles reasoning, thorough exploration.</span>
+            </button>
+            <button class="style-card" data-style="socratic" role="radio" aria-checked="false">
+              <span class="style-card-icon" aria-hidden="true">❓</span>
+              <span class="style-card-name">Socratic</span>
+              <span class="style-card-desc">Questions assumptions, explores contradictions.</span>
+            </button>
+            <button class="style-card" data-style="adversarial" role="radio" aria-checked="false">
+              <span class="style-card-icon" aria-hidden="true">⚔️</span>
+              <span class="style-card-name">Adversarial / Critical</span>
+              <span class="style-card-desc">Challenges every assumption. Steel-man testing.</span>
+            </button>
+            <button class="style-card" data-style="creative" role="radio" aria-checked="false">
+              <span class="style-card-icon" aria-hidden="true">🌀</span>
+              <span class="style-card-name">Creative &amp; Lateral</span>
+              <span class="style-card-desc">Unexpected angles, divergent thinking.</span>
+            </button>
+            <button class="style-card" data-style="formal" role="radio" aria-checked="false">
+              <span class="style-card-icon" aria-hidden="true">📐</span>
+              <span class="style-card-name">Formal</span>
+              <span class="style-card-desc">Professional register, precise vocabulary.</span>
+            </button>
+            <button class="style-card" data-style="teacher" role="radio" aria-checked="false" style="grid-column:span 2">
+              <span class="style-card-icon" aria-hidden="true">🎓</span>
+              <span class="style-card-name">Step-by-Step Teacher</span>
+              <span class="style-card-desc">Patient, expert explanation — breaks complexity into digestible steps.</span>
+            </button>
+          </div>
+          <div class="step-footer">
+            <button class="step-back" aria-label="Previous step">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              Back
+            </button>
+            <p style="font-family:var(--font-mono);font-size:.6875rem;color:var(--white)">click a style to continue</p>
+          </div>
+        </div>
+
+        <!-- ── STEP 4: CONTEXT ── -->
+        <div class="step-panel" data-step="4">
+          <p class="step-label">Step 4 of 8</p>
+          <h2 class="step-title">Context &amp; Background</h2>
+          <p style="font-size:.875rem;color:var(--white);line-height:1.6;margin-bottom:1.25rem">
+            Give the model the background it needs. Who are you? What's the situation? What constraints apply?
+          </p>
+          <div class="field-wrap">
+            <label class="field-label" for="context-ta">
+              Context
+              <span class="field-count" id="context-count">0/500</span>
+            </label>
+            <textarea class="field-ta" id="context-ta" rows="6" aria-describedby="context-count" placeholder="e.g. I'm launching a new SaaS product targeting mid-market B2B companies…"></textarea>
+          </div>
+
+          <!-- File upload -->
+          <div class="field-wrap">
+            <p class="field-label" style="margin-bottom:.625rem">Upload File Context <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--white)">(optional — .txt, .md, .csv, .pdf)</span></p>
+            <label class="file-upload-label" for="context-file" id="file-upload-label">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span id="file-upload-text">Drop file here or click to browse</span>
+            </label>
+            <input type="file" id="context-file" accept=".txt,.md,.csv,.json,.pdf" style="display:none" aria-label="Upload context file">
+            <p style="font-family:var(--font-mono);font-size:.625rem;color:var(--white);margin-top:.5rem;letter-spacing:.03em;">PDF files must be less than 10 MB</p>
+            <div id="file-status" style="display:none;margin-top:.625rem;padding:.625rem 1rem;background:var(--grey-800);border:1px solid var(--grey-700);border-radius:var(--r-sm);font-family:var(--font-mono);font-size:.6875rem;color:var(--white);justify-content:space-between;align-items:center">
+              <span id="file-name"></span>
+              <button id="file-remove" style="background:none;border:none;color:var(--white);cursor:none;font-size:.75rem;transition:color var(--fast)" aria-label="Remove file">✕</button>
+            </div>
+          </div>
+
+          <div class="step-footer">
+            <button class="step-back" aria-label="Previous step">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              Back
+            </button>
+            <button class="btn btn-primary btn-sm" id="context-next">
+              Continue
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── STEP 5: TASK ── -->
+        <div class="step-panel" data-step="5">
+          <p class="step-label">Step 5 of 8</p>
+          <h2 class="step-title">Task Definition</h2>
+          <p style="font-size:.875rem;color:var(--white);line-height:1.6;margin-bottom:1.25rem">
+            Be specific. Use action verbs. Include measurable outcomes where possible.
+          </p>
+          <div class="field-wrap">
+            <label class="field-label" for="task-ta">
+              Task
+              <span id="task-word-count" style="font-family:var(--font-mono);font-size:.6875rem;color:var(--white)">0 words</span>
+            </label>
+            <textarea class="field-ta" id="task-ta" rows="7" placeholder="e.g. Analyze our Q3 pricing strategy and identify three specific optimizations that could increase average contract value by 20%…"></textarea>
+          </div>
+
+          <!-- Quality checker -->
+          <div class="quality-box">
+            <div class="quality-top">
+              <span class="quality-tag">Task Quality Score</span>
+              <span class="quality-num low" id="quality-num">0/100</span>
+            </div>
+            <div class="quality-track"><div class="quality-fill" id="quality-fill"></div></div>
+            <div class="quality-checks">
+              <span class="qcheck" data-check="length">min length (15+ words)</span>
+              <span class="qcheck" data-check="action">action verb</span>
+              <span class="qcheck" data-check="outcome">measurable outcome</span>
+              <span class="qcheck" data-check="specific">specificity signals</span>
+              <span class="qcheck" data-check="context">contextual framing</span>
+            </div>
+          </div>
+
+          <div class="step-footer">
+            <button class="step-back" aria-label="Previous step">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              Back
+            </button>
+            <button class="btn btn-primary btn-sm" id="task-next">
+              Continue
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── STEP 6: FORMAT ── -->
+        <div class="step-panel" data-step="6">
+          <p class="step-label">Step 6 of 8</p>
+          <h2 class="step-title">Output Format</h2>
+          <p style="font-size:.875rem;color:var(--white);line-height:1.6;margin-bottom:1.5rem">
+            Select one or more output formats. Multiple selections produce multi-part responses.
+          </p>
+          <div class="chip-wrap" role="group" aria-label="Output format options">
+            <button class="chip" data-format="Step-by-step walkthrough">Step-by-step</button>
+            <button class="chip" data-format="Bullet-point list">Bullet list</button>
+            <button class="chip" data-format="Numbered list">Numbered list</button>
+            <button class="chip" data-format="Structured table">Table</button>
+            <button class="chip" data-format="Prose paragraphs">Prose paragraphs</button>
+            <button class="chip" data-format="Fill-in template">Fill-in template</button>
+            <button class="chip" data-format="JSON structure">JSON structure</button>
+            <button class="chip" data-format="Code block with explanation">Code block</button>
+            <button class="chip" data-format="Multiple option variants (A, B, C)">Multiple options</button>
+            <button class="chip" data-format="Executive summary followed by detail">Exec summary + detail</button>
+          </div>
+          <div class="step-footer">
+            <button class="step-back" aria-label="Previous step">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              Back
+            </button>
+            <button class="btn btn-primary btn-sm" id="format-next">
+              Continue
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── STEP 7: MODIFIERS ── -->
+        <div class="step-panel" data-step="7">
+          <p class="step-label">Step 7 of 8</p>
+          <h2 class="step-title">Advanced Modifiers</h2>
+          <p style="font-size:.875rem;color:var(--white);line-height:1.6;margin-bottom:1.5rem">
+            Fine-tune how the model reasons, structures output, and calibrates length.
+          </p>
+
+          <div class="accordion open">
+            <button class="acc-head" aria-expanded="true" aria-controls="acc-body-1">
+              Reasoning &amp; Output Controls
+              <svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="acc-body" id="acc-body-1">
+              <div class="acc-inner">
+
+                <div class="toggle-row">
+                  <div class="toggle-row-info">
+                    <p class="toggle-row-label">Chain of Thought</p>
+                    <p class="toggle-row-desc">"Think step by step before answering."</p>
+                  </div>
+                  <label class="tog" aria-label="Enable chain of thought">
+                    <input type="checkbox" id="mod-cot">
+                    <span class="tog-track"></span>
+                    <span class="tog-thumb"></span>
+                  </label>
+                </div>
+
+                <div class="toggle-row">
+                  <div class="toggle-row-info">
+                    <p class="toggle-row-label">XML Structure Enforcement</p>
+                    <p class="toggle-row-desc">Return response using XML tags for each section.</p>
+                  </div>
+                  <label class="tog" aria-label="Enable XML structure">
+                    <input type="checkbox" id="mod-xml">
+                    <span class="tog-track"></span>
+                    <span class="tog-thumb"></span>
+                  </label>
+                </div>
+
+                <div class="toggle-row">
+                  <div class="toggle-row-info">
+                    <p class="toggle-row-label">Multishot Examples</p>
+                    <p class="toggle-row-desc">"Provide 3 examples before your answer."</p>
+                  </div>
+                  <label class="tog" aria-label="Enable multishot examples">
+                    <input type="checkbox" id="mod-multishot">
+                    <span class="tog-track"></span>
+                    <span class="tog-thumb"></span>
+                  </label>
+                </div>
+
+                <div class="toggle-row">
+                  <div class="toggle-row-info">
+                    <p class="toggle-row-label">Anti-Hallucination Guard</p>
+                    <p class="toggle-row-desc">"Only include information you are confident about."</p>
+                  </div>
+                  <label class="tog" aria-label="Enable anti-hallucination guard">
+                    <input type="checkbox" id="mod-antihal">
+                    <span class="tog-track"></span>
+                    <span class="tog-thumb"></span>
+                  </label>
+                </div>
+
+                <div class="toggle-row">
+                  <div class="toggle-row-info">
+                    <p class="toggle-row-label">Deep Persona Mode</p>
+                    <p class="toggle-row-desc">"Deeply embody this role — reference your experience explicitly."</p>
+                  </div>
+                  <label class="tog" aria-label="Enable deep persona mode">
+                    <input type="checkbox" id="mod-persona">
+                    <span class="tog-track"></span>
+                    <span class="tog-thumb"></span>
+                  </label>
+                </div>
+
+                <!-- Length slider -->
+                <div class="slider-wrap">
+                  <div class="slider-top">
+                    <span class="toggle-row-label">Response Length</span>
+                    <span class="slider-val" id="length-label">~300w</span>
+                  </div>
+                  <input type="range" class="range-input" id="length-slider" min="0" max="4" step="1" value="1" aria-label="Response length" aria-valuemin="0" aria-valuemax="4" aria-valuenow="1">
+                  <div style="display:flex;justify-content:space-between;margin-top:.5rem;font-family:var(--font-mono);font-size:.5625rem;color:var(--white);">
+                    <span>concise</span><span>exhaustive</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="step-footer">
+            <button class="step-back" aria-label="Previous step">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              Back
+            </button>
+            <button class="btn btn-primary btn-sm" id="mods-next">
+              Continue
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── STEP 8: GENERATE ── -->
+        <div class="step-panel" data-step="8">
+          <p class="step-label">Step 8 of 8</p>
+          <h2 class="step-title">Generate Prompt</h2>
+          <p style="font-size:.875rem;color:var(--white);line-height:1.6;margin-bottom:2rem">
+            Your prompt is ready to be assembled. Click Generate to see it come to life.
+          </p>
+
+          <!-- Config summary -->
+          <div style="background:var(--grey-900);border:1px solid var(--grey-700);border-radius:var(--r-sm);padding:1.25rem;margin-bottom:2rem;">
+            <p style="font-family:var(--font-mono);font-size:.6875rem;color:var(--white);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.875rem;">Configuration Summary</p>
+            <div id="config-summary" style="display:grid;grid-template-columns:auto 1fr;gap:.375rem 1rem;font-size:.8125rem;">
+              <!-- populated by JS would need config summary but let's use static labels -->
+              <span style="color:var(--white);font-family:var(--font-mono);font-size:.75rem;">model</span>     <span id="sum-model"  style="color:var(--white);">—</span>
+              <span style="color:var(--white);font-family:var(--font-mono);font-size:.75rem;">role</span>      <span id="sum-role"   style="color:var(--white);">—</span>
+              <span style="color:var(--white);font-family:var(--font-mono);font-size:.75rem;">style</span>     <span id="sum-style"  style="color:var(--white);">—</span>
+              <span style="color:var(--white);font-family:var(--font-mono);font-size:.75rem;">formats</span>   <span id="sum-format" style="color:var(--white);">—</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="generate-btn" style="width:100%;justify-content:center;" aria-label="Generate prompt">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Generate Prompt
+          </button>
+
+          <div class="step-footer">
+            <button class="step-back" aria-label="Previous step">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              Back
+            </button>
+            <button class="btn btn-ghost btn-sm" onclick="location.reload()">Start Over</button>
+          </div>
+        </div>
+
+        <!-- Tip cards — shown persistently below the steps -->
+        <div style="margin-top:2rem;display:flex;flex-direction:column;gap:.75rem;padding-bottom:2rem;">
+          <div style="padding:1.25rem;background:var(--grey-900);border:1px solid var(--grey-700);border-left:2px solid var(--accent);border-radius:var(--r-sm);">
+            <p style="font-family:var(--font-mono);font-size:.625rem;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.5rem;">Pro Tip</p>
+            <p style="font-size:.8125rem;color:var(--white);line-height:1.6;">Add a context section even if it seems obvious. The model's performance improves significantly when it understands who it's serving and why.</p>
+          </div>
+          <div style="padding:1.25rem;background:var(--grey-900);border:1px solid var(--grey-700);border-left:2px solid var(--grey-600);border-radius:var(--r-sm);">
+            <p style="font-family:var(--font-mono);font-size:.625rem;color:var(--white);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.5rem;">Claude Optimization</p>
+            <p style="font-size:.8125rem;color:var(--white);line-height:1.6;">Claude responds best to prompts with explicit XML structure. Enable XML structure enforcement in Step 7 for the highest-quality Claude outputs.</p>
+          </div>
+        </div>
+      </div><!-- /wizard col -->
+
+      <!-- RIGHT: OUTPUT -->
+      <div class="builder-output-col">
+        <div class="output-panel" role="region" aria-label="Generated prompt output" aria-live="polite">
+          <div class="output-bar">
+            <span class="output-bar-label">Generated Prompt</span>
+            <div class="output-bar-actions">
+              <button class="out-btn" id="reset-btn" aria-label="Reset output">Reset</button>
+              <button class="out-btn" id="copy-btn" aria-label="Copy prompt to clipboard">Copy</button>
+            </div>
+          </div>
+          <div class="output-body" id="output-body">
+            <div class="out-placeholder">
+              Configure the steps on the left,<br>then click <strong style="color:var(--accent)">Generate</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /builder-layout -->
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <a href="index.html" class="footer-logo">the ai <span>workshop</span></a>
+    <div class="footer-right">
+      <nav aria-label="Footer navigation"><ul class="footer-nav" role="list">
+        <li><a href="learn.html" data-shuffle>learn</a></li><li><a href="library.html" data-shuffle>library</a></li><li><a href="builder.html" data-shuffle>prompt builder</a></li><li><a href="skills.html" data-shuffle>claude skills builder</a></li>
+      </ul></nav>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="nav-github" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+    </div>
+  </footer>
+
+  <!-- Summary updater (inline, small) -->
+  <script>
+    // Live-update config summary on step 8
+    const sumEl = {
+      model:  document.getElementById('sum-model'),
+      role:   document.getElementById('sum-role'),
+      style:  document.getElementById('sum-style'),
+      format: document.getElementById('sum-format'),
+    };
+    document.querySelectorAll('.prog-seg[data-seg="8"]').forEach(() => {});
+    document.addEventListener('click', () => {
+      setTimeout(() => {
+        const pg = document.querySelector('.prog-seg.current');
+        if (pg?.dataset.seg !== '8') return;
+        const model  = document.querySelector('.model-btn.chosen')?.dataset.model || '—';
+        const role   = document.querySelector('.role-opt.chosen')?.dataset.role
+                    || document.getElementById('custom-role')?.value || '—';
+        const style  = document.querySelector('.style-card.chosen')?.dataset.style || '—';
+        const fmts   = [...document.querySelectorAll('.chip.chosen')].map(c => c.dataset.format);
+        if (sumEl.model)  sumEl.model.textContent  = model;
+        if (sumEl.role)   sumEl.role.textContent   = role;
+        if (sumEl.style)  sumEl.style.textContent  = style;
+        if (sumEl.format) sumEl.format.textContent = fmts.length ? fmts.join(', ') : '—';
+      }, 50);
+    });
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>if(typeof pdfjsLib!=='undefined')pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The 10 Prompting Mistakes That Kill Output Quality — The AI Workshop</title>
+  <meta name="description" content="These aren't obvious beginner errors — they're the subtle patterns that even experienced users fall into. Identifying and eliminating them is the fastest way to level up your outputs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="blog">
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">the ai <span>workshop</span></a>
+    <ul class="nav-links" role="list">
+      <li><a href="learn.html" data-shuffle>learn</a></li><li><a href="library.html" data-shuffle>library</a></li><li><a href="builder.html" data-shuffle>prompt builder</a></li><li><a href="skills.html" data-shuffle>claude skills builder</a></li>
+    </ul>
+    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="nav-github" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+    <button class="nav-menu-btn" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+  </nav>
+  <div class="nav-overlay" role="dialog" aria-modal="true"><button class="nav-overlay-close" aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button><a href="learn.html">learn</a><a href="library.html">library</a><a href="builder.html">prompt builder</a><a href="skills.html">claude skills builder</a></div>
+
+  <main class="page">
+    <header class="article-hero reveal">
+      <a href="blog.html" class="article-back"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> back to blog</a>
+      <div class="article-meta">
+        <time class="blog-date" datetime="2026-04-15">Apr 15, 2026</time>
+        <span class="blog-cat bcat-technique">Technique</span>
+        <span class="blog-date">10 min read</span>
+      </div>
+      <h1>The 10 Prompting Mistakes That Kill Output Quality</h1>
+      <p class="article-hero-lead">These aren't obvious beginner errors. They're the subtle patterns that even experienced users fall into — the kind that produce outputs that feel almost right, but never quite land. Here's what they are and how to fix each one.</p>
+    </header>
+
+    <div class="article-layout">
+      <article class="article-body">
+
+        <p>After analyzing thousands of prompts — from beginners to practitioners running enterprise deployments — the same failure modes appear again and again. Not "forgot to say please." Not "prompt too short." The mistakes that actually cost you output quality are subtler, and they're remarkably consistent across skill levels.</p>
+
+        <p>Here are the ten that matter most, in order of how frequently they appear and how badly they hurt output quality.</p>
+
+        <h2 id="mistake-1">1. Vague Task Verbs</h2>
+
+        <p>The single most common failure: using soft, ambiguous verbs to describe what you want. "Help me with," "think about," "discuss," "explore," "consider" — these tell the model to do something, but not what success looks like.</p>
+
+        <p>Claude is generating the statistically most likely continuation of your prompt. Vague verbs produce vague outputs. <strong>Use action verbs with measurable outcomes:</strong> analyze, recommend, produce, write, evaluate, compare, identify, extract, summarize.</p>
+
+        <div class="article-code"><span class="article-code-label">vague vs precise</span>❌ Help me think about my pricing strategy.
+
+✅ Analyze my current 3-tier pricing ($29/$99/$299/mo) against
+the two competitors listed below. Recommend exactly 3 changes
+to improve free-to-paid conversion, with estimated impact and
+implementation effort for each.</div>
+
+        <h2 id="mistake-2">2. No Output Format Defined</h2>
+
+        <p>Leaving the output format unspecified forces Claude to guess what structure serves you best — and it will usually guess "prose paragraph." If you need a table, a numbered list, a JSON object, a slide outline, or a specific document structure, say so explicitly.</p>
+
+        <p>The more specific you are about format, the more precisely you can evaluate whether the output is correct. A well-defined format is also a forcing function for the model — it can't pad a bulleted list the way it can pad a paragraph.</p>
+
+        <h2 id="mistake-3">3. Missing Context About Audience</h2>
+
+        <p>Claude doesn't know who will read the output. Without audience context, it defaults to a generic educated adult — which is almost always wrong. A technical explainer for a board of directors and one for senior engineers are categorically different documents.</p>
+
+        <div class="article-callout">
+          <p class="article-callout-label">High-Leverage Fix</p>
+          <p>Add one sentence: "The audience is [role/knowledge level]. They care about [primary concern]. They don't need to know [what to omit]." This single addition regularly improves output relevance by a measurable margin.</p>
+        </div>
+
+        <h2 id="mistake-4">4. Treating Claude Like a Search Engine</h2>
+
+        <p>Single-sentence factual queries are the least efficient use of Claude's capabilities. "What is chain-of-thought prompting?" produces an encyclopedic paragraph you could get from Wikipedia. But "Explain chain-of-thought prompting to a senior software engineer who needs to decide whether to implement it in a production system handling 10k requests/day, and give me a 3-point recommendation" — that produces something useful.</p>
+
+        <p>Claude's value is synthesis, judgment, and generation — not retrieval. Design prompts that need those capabilities.</p>
+
+        <h2 id="mistake-5">5. Omitting Stakes and Constraints</h2>
+
+        <p>Every real task has stakes and constraints. The decision matters because of X. The solution is constrained by Y. Without these, Claude generates plausible-sounding but generic outputs that don't account for your actual situation.</p>
+
+        <p>Stakes: "This email is going to our top 10 enterprise clients who haven't renewed." Constraints: "We can't change pricing, we can't offer discounts, we have two weeks." Both transform the output fundamentally.</p>
+
+        <h2 id="mistake-6">6. Hallucination Blindness</h2>
+
+        <p>Claude will confidently state incorrect things, especially for specific facts, statistics, names, and dates. Users who don't explicitly ask for uncertainty flagging will often receive confident wrong answers and not know it.</p>
+
+        <p>Add this constraint to any prompt involving facts: <strong>"Flag any claims you're not confident about with [uncertain]. If you don't know something, say so rather than inferring."</strong> This dramatically reduces confident hallucination.</p>
+
+        <div class="article-code"><span class="article-code-label">anti-hallucination constraint</span>&lt;constraints&gt;
+Only include information you are confident about.
+Flag uncertain claims with [uncertain].
+If you don't know a specific fact, state "I don't have
+reliable information on this" rather than inferring.
+&lt;/constraints&gt;</div>
+
+        <h2 id="mistake-7">7. One-Shot Thinking on Complex Tasks</h2>
+
+        <p>Trying to get a complex multi-part output in a single prompt almost always produces mediocre results across every part. The better approach: break the task into sequential prompts where each builds on the previous.</p>
+
+        <p>First prompt: analysis. Second: strategy based on that analysis. Third: execution plan for the chosen strategy. Fourth: the specific deliverable. Each step produces better output because it can go deep rather than shallow across everything.</p>
+
+        <h2 id="mistake-8">8. Generic Role Definitions</h2>
+
+        <p>"Act as a marketing expert" is almost useless. Every Claude response is already drawing from marketing knowledge. You need to narrow the distribution: what kind of marketing expert, with what specific experience, at what kind of company, in what market context.</p>
+
+        <p>The difference between "marketing expert" and "B2B SaaS CMO with 10 years scaling dev tools companies from seed to Series B, currently managing a team of 12 in a PLG motion" is not cosmetic. Test it. The outputs are categorically different.</p>
+
+        <h2 id="mistake-9">9. No Negative Constraints</h2>
+
+        <p>Telling Claude what to do is only half the instruction set. Telling it what <em>not</em> to do is often equally important — and consistently overlooked.</p>
+
+        <p>Common negative constraints that dramatically improve output: "Don't use jargon," "Don't hedge every statement," "Don't summarize at the end," "Don't suggest things that require budget we don't have," "Don't include caveats about consulting professionals." These exclusions prevent the most common padding and hedging patterns.</p>
+
+        <h2 id="mistake-10">10. Not Iterating</h2>
+
+        <p>The single biggest mistake: treating the first output as the final one. Every strong practitioner treats the first response as a draft. They ask: what's missing? What's wrong? What's vague? Then they refine the prompt — or better, they follow up in the conversation, directing Claude to fix specific things.</p>
+
+        <p>Claude retains full context within a conversation. A follow-up like "The recommendation in point 2 is too generic — rewrite it with specifics for a B2B SaaS context with under 50 employees" produces dramatically better output than starting over. Build the habit of refining rather than restarting.</p>
+
+        <hr class="article-divider">
+        <p style="font-size:.875rem;color:var(--white)">Tagged: Technique · Prompting · Common Mistakes · Output Quality</p>
+
+      </article>
+
+      <aside class="article-sidebar">
+        <p class="article-toc-label">In this article</p>
+        <nav class="article-toc" aria-label="Table of contents">
+          <a href="#mistake-1">1. Vague Task Verbs</a>
+          <a href="#mistake-2">2. No Output Format</a>
+          <a href="#mistake-3">3. Missing Audience Context</a>
+          <a href="#mistake-4">4. Using It Like Search</a>
+          <a href="#mistake-5">5. No Stakes or Constraints</a>
+          <a href="#mistake-6">6. Hallucination Blindness</a>
+          <a href="#mistake-7">7. One-Shot on Complex Tasks</a>
+          <a href="#mistake-8">8. Generic Role Definitions</a>
+          <a href="#mistake-9">9. No Negative Constraints</a>
+          <a href="#mistake-10">10. Not Iterating</a>
+        </nav>
+        <div class="article-cta">
+          <p class="article-cta-label">Fix your prompts</p>
+          <p>Build a properly structured prompt with the Prompt Builder — all 10 mistakes avoided by default.</p>
+          <a href="builder.html" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;">Open Builder</a>
+        </div>
+      </aside>
+    </div>
+
+    <section class="article-related">
+      <p class="section-eyebrow">keep reading</p>
+      <h2 class="section-title" style="font-size:clamp(2rem,4vw,3.5rem)">Related articles</h2>
+      <div class="article-related-grid">
+        <a href="blog-xml-prompts.html" class="related-card"><span class="blog-cat bcat-technique" style="display:inline-block;margin-bottom:.75rem">Technique</span><h3>Why XML Prompts Outperform Everything Else for Claude</h3><p>The structural advantage that changes everything.</p></a>
+        <a href="blog-enterprise.html" class="related-card"><span class="blog-cat bcat-analysis" style="display:inline-block;margin-bottom:.75rem">Analysis</span><h3>The Anatomy of a $10M Prompt</h3><p>5 structural elements in every high-value enterprise implementation.</p></a>
+        <a href="blog-cot-vs-tot.html" class="related-card"><span class="blog-cat bcat-technique" style="display:inline-block;margin-bottom:.75rem">Technique</span><h3>Chain-of-Thought vs. Tree-of-Thought</h3><p>A framework for choosing the right reasoning pattern.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <a href="index.html" class="footer-logo">the ai <span>workshop</span></a>
+    <p class="footer-tag">built for prompt engineers, by prompt engineers</p>
+    <div class="footer-right">
+      <nav aria-label="Footer navigation"><ul class="footer-nav" role="list"><li><a href="learn.html" data-shuffle>learn</a></li><li><a href="library.html" data-shuffle>library</a></li><li><a href="builder.html" data-shuffle>prompt builder</a></li><li><a href="skills.html" data-shuffle>claude skills builder</a></li></ul></nav>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="nav-github" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+    </div>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chain-of-Thought vs. Tree-of-Thought: When to Use Which — The AI Workshop</title>
+  <meta name="description" content="CoT and ToT are both reasoning techniques, but they solve different problems. Here's a decision framework for knowing which one to reach for — and prompt examples of each.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="blog">
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">the ai <span>workshop</span></a>
+    <ul class="nav-links" role="list">
+      <li><a href="learn.html" data-shuffle>learn</a></li><li><a href="library.html" data-shuffle>library</a></li><li><a href="builder.html" data-shuffle>prompt builder</a></li><li><a href="skills.html" data-shuffle>claude skills builder</a></li>
+    </ul>
+    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="nav-github" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+    <button class="nav-menu-btn" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+  </nav>
+  <div class="nav-overlay" role="dialog" aria-modal="true"><button class="nav-overlay-close" aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button><a href="learn.html">learn</a><a href="library.html">library</a><a href="builder.html">prompt builder</a><a href="skills.html">claude skills builder</a></div>
+
+  <main class="page">
+    <header class="article-hero reveal">
+      <a href="blog.html" class="article-back"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> back to blog</a>
+      <div class="article-meta">
+        <time class="blog-date" datetime="2026-03-20">Mar 20, 2026</time>
+        <span class="blog-cat bcat-technique">Technique</span>
+        <span class="blog-date">9 min read</span>
+      </div>
+      <h1>Chain-of-Thought vs. Tree-of-Thought: When to Use Which</h1>
+      <p class="article-hero-lead">Both techniques improve reasoning quality, but they operate differently and shine on different problem types. Using CoT where ToT is needed is like taking a straight road to a destination that requires exploring a maze.</p>
+    </header>
+
+    <div class="article-layout">
+      <article class="article-body">
+
+        <p>Chain-of-Thought prompting became the default "think harder" technique because it's simple and it works. Tell the model to reason step by step, and you reliably get better outputs on a wide range of tasks. It's deservedly popular.</p>
+
+        <p>But CoT has a structural limitation: it's linear. Each step follows from the last. There's no backtracking, no exploration of alternative paths, no evaluation of which route is most promising before committing. For many tasks — especially ones where the first approach is likely to be wrong — that linearity is a ceiling, not a feature.</p>
+
+        <p>Tree-of-Thought prompting addresses this by changing the shape of the reasoning from a line to a branching structure. The model explores multiple candidate approaches in parallel, evaluates them, prunes dead ends, and pursues the most promising path. It's slower and more verbose, but for the right problem class, it produces qualitatively better solutions.</p>
+
+        <h2 id="how-cot-works">How Chain-of-Thought Works</h2>
+
+        <p>CoT works by forcing the model to externalize its intermediate reasoning steps rather than jumping directly to an answer. When a language model generates an answer without showing its work, it's essentially sampling from a distribution of plausible final answers. When it generates reasoning steps first, those steps condition the subsequent tokens — the model becomes more likely to produce answers that follow from stated premises.</p>
+
+        <p>The minimal CoT trigger is "think step by step." It works because it shifts the generation process from answer-retrieval to answer-derivation. More specific versions — "before answering, identify all relevant constraints, then work through them in order" — give you more control over what the reasoning looks like.</p>
+
+        <div class="article-code"><span class="article-code-label">basic chain-of-thought prompt</span>A subscription costs $49/month. A customer has been on the plan for
+14 months and is requesting a prorated refund for the last 3 days of
+the current billing period.
+
+Think step by step: calculate exactly what refund amount they are owed.
+Show your calculation before giving the final number.</div>
+
+        <p>CoT excels at tasks where the solution path is largely determined once you start correctly — mathematical reasoning, logical deductions, sequential planning with a clear goal. The key characteristic: there's one right general approach, and the challenge is executing it correctly.</p>
+
+        <h2 id="how-tot-works">How Tree-of-Thought Works</h2>
+
+        <p>Tree-of-Thought, introduced in a 2023 paper by Yao et al., changes the reasoning architecture. Instead of one path, the model generates multiple candidate "thoughts" at each step, evaluates which are promising, and expands only the most viable ones. It's a best-first search over the problem space, not a linear walk through it.</p>
+
+        <p>In practice, you implement this by explicitly asking the model to generate multiple candidate approaches before committing to one, evaluate each approach against defined criteria, and then proceed with the winner. This can happen in a single long prompt or across multiple turns.</p>
+
+        <div class="article-code"><span class="article-code-label">tree-of-thought prompt structure</span>Problem: [Your problem statement here]
+
+Step 1 — Generate approaches:
+Identify 3 meaningfully different approaches to solving this problem.
+For each, write 2-3 sentences describing the core logic.
+
+Step 2 — Evaluate:
+For each approach, rate it on: (a) likelihood of success, (b) risk of
+unintended consequences, (c) implementation complexity. Be critical.
+
+Step 3 — Proceed:
+Select the strongest approach based on your evaluation and execute it
+fully, explaining your reasoning as you go.</div>
+
+        <div class="article-callout">
+          <p class="article-callout-label">Key distinction</p>
+          <p>CoT improves execution of a known approach. ToT helps you find the right approach when you don't know it yet. If you already know what kind of solution you need, use CoT. If the solution space itself is uncertain, use ToT.</p>
+        </div>
+
+        <h2 id="concrete-examples">Concrete Examples Side by Side</h2>
+
+        <p>Consider a task: "Recommend a pricing strategy for a B2B SaaS product moving upmarket."</p>
+
+        <p>With CoT, the model walks through one pricing strategy sequentially — perhaps value-based pricing — analyzing it step by step. The output is well-reasoned and thorough, but it commits to one direction early and never considers whether a different fundamental model might be better.</p>
+
+        <p>With ToT, the model first generates three meaningfully different pricing architectures: value-based per seat, usage-based consumption, and outcome-based pricing tied to customer ROI. It evaluates each against the specific upmarket context, then develops the winner in depth. You get a more defensible recommendation because the alternatives were genuinely considered and rejected for reasons, not just not mentioned.</p>
+
+        <p>The output from ToT will be longer. But in high-stakes decisions where "we picked the right strategy" matters more than "we got an answer quickly," the extra tokens are worth it.</p>
+
+        <h2 id="decision-framework">Decision Framework: Which to Use</h2>
+
+        <table class="article-table">
+          <thead>
+            <tr>
+              <th>Task Type</th>
+              <th>Recommended Approach</th>
+              <th>Why</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Math / logic problems</td><td class="td-winner">Chain-of-Thought</td><td>Single correct path; CoT prevents arithmetic errors</td></tr>
+            <tr><td>Sequential planning (known goal)</td><td class="td-winner">Chain-of-Thought</td><td>Direction is clear; CoT ensures correct step ordering</td></tr>
+            <tr><td>Code debugging</td><td class="td-winner">Chain-of-Thought</td><td>Work through the logic systematically to find the fault</td></tr>
+            <tr><td>Strategic decisions</td><td class="td-winner">Tree-of-Thought</td><td>Multiple viable strategies exist; evaluation matters</td></tr>
+            <tr><td>Creative problem-solving</td><td class="td-winner">Tree-of-Thought</td><td>First idea is rarely best; branching finds non-obvious solutions</td></tr>
+            <tr><td>Architecture / design decisions</td><td class="td-winner">Tree-of-Thought</td><td>Trade-offs between approaches need explicit comparison</td></tr>
+            <tr><td>Diagnosis / root cause analysis</td><td class="td-winner">Tree-of-Thought</td><td>Multiple hypotheses should be explored before committing</td></tr>
+            <tr><td>Simple factual Q&amp;A</td><td>Neither needed</td><td>Overhead outweighs benefit for low-complexity tasks</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="hybrid">The Hybrid Pattern</h2>
+
+        <p>For the most demanding tasks — major strategic decisions, complex system designs, multi-variable trade-off analysis — the highest-performing pattern is a hybrid: ToT to select the approach, CoT to execute it.</p>
+
+        <p>Phase one uses ToT to explore the solution space and converge on the right strategy. Phase two uses CoT to develop that strategy rigorously and completely. You get the exploratory breadth of ToT combined with the execution depth of CoT.</p>
+
+        <p>This is also the pattern that most closely mirrors how expert human thinkers actually work — generating and evaluating hypotheses before committing to one and executing it with discipline.</p>
+
+        <h2 id="when-neither">When Neither Is Needed</h2>
+
+        <p>Both techniques add tokens and latency. For straightforward information retrieval, simple rewrites, or clear-cut factual questions, they add overhead without meaningfully improving quality. Reserve them for tasks where reasoning quality genuinely determines output quality — and for those tasks, use them consistently.</p>
+
+        <p>The fastest way to see the difference in practice: take a strategic question you'd normally just ask, and run it once with CoT and once with a full ToT structure. The ToT output will feel qualitatively more considered. Whether that's worth the extra time depends on the stakes of the decision.</p>
+
+        <hr class="article-divider">
+        <p style="font-size:.875rem;color:var(--white)">Tagged: Chain-of-Thought · Tree-of-Thought · Reasoning · Technique · Prompting</p>
+
+      </article>
+
+      <aside class="article-sidebar">
+        <p class="article-toc-label">In this article</p>
+        <nav class="article-toc" aria-label="Table of contents">
+          <a href="#how-cot-works">How Chain-of-Thought Works</a>
+          <a href="#how-tot-works">How Tree-of-Thought Works</a>
+          <a href="#concrete-examples">Concrete Examples Side by Side</a>
+          <a href="#decision-framework">Decision Framework</a>
+          <a href="#hybrid">The Hybrid Pattern</a>
+          <a href="#when-neither">When Neither Is Needed</a>
+        </nav>
+        <div class="article-cta">
+          <p class="article-cta-label">Build reasoning prompts</p>
+          <p>The Prompt Builder includes CoT and ToT templates — configure your reasoning pattern in under 2 minutes.</p>
+          <a href="builder.html" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;">Open Builder</a>
+        </div>
+      </aside>
+    </div>
+
+    <section class="article-related">
+      <p class="section-eyebrow">keep reading</p>
+      <h2 class="section-title" style="font-size:clamp(2rem,4vw,3.5rem)">Related articles</h2>
+      <div class="article-related-grid">
+        <a href="blog-xml-prompts.html" class="related-card"><span class="blog-cat bcat-technique" style="display:inline-block;margin-bottom:.75rem">Technique</span><h3>Why XML Prompts Outperform Everything Else for Claude</h3><p>The structural mechanics behind Claude's best-performing prompt format.</p></a>
+        <a href="blog-enterprise.html" class="related-card"><span class="blog-cat bcat-analysis" style="display:inline-block;margin-bottom:.75rem">Analysis</span><h3>The Anatomy of a $10M Prompt</h3><p>Five structural elements in every high-value enterprise Claude deployment.</p></a>
+        <a href="blog-10-mistakes.html" class="related-card"><span class="blog-cat bcat-technique" style="display:inline-block;margin-bottom:.75rem">Technique</span><h3>The 10 Prompting Mistakes That Kill Output Quality</h3><p>The subtle patterns even experienced users fall into — and how to fix them.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <a href="index.html" class="footer-logo">the ai <span>workshop</span></a>
+    <p class="footer-tag">built for prompt engineers, by prompt engineers</p>
+    <div class="footer-right">
+      <nav aria-label="Footer navigation"><ul class="footer-nav" role="list"><li><a href="learn.html" data-shuffle>learn</a></li><li><a href="library.html" data-shuffle>library</a></li><li><a href="builder.html" data-shuffle>prompt builder</a></li><li><a href="skills.html" data-shuffle>claude skills builder</a></li></ul></nav>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="nav-github" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+    </div>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

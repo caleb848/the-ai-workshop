@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The AI Workshop — Prompt Engineering Education & Tools</title>
+  <meta name="description" content="Master AI prompt engineering. Build production-grade prompts, explore 500+ curated examples, and learn the techniques that unlock each LLM's full potential.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home">
+
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">the ai <span>workshop</span></a>
+    <ul class="nav-links" role="list">
+      <li><a href="learn.html" data-shuffle>learn</a></li>
+      <li><a href="library.html" data-shuffle>library</a></li>
+      <li><a href="builder.html" data-shuffle>prompt builder</a></li>
+      <li><a href="skills.html" data-shuffle>claude skills builder</a></li>
+      
+    </ul>
+    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="nav-github" aria-label="GitHub repository">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+    </a>
+    <button class="nav-menu-btn" aria-label="Open menu" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </nav>
+
+  <div class="nav-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <button class="nav-overlay-close" aria-label="Close menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <a href="learn.html">learn</a><a href="library.html">library</a><a href="builder.html">prompt builder</a><a href="skills.html">claude skills builder</a>
+  </div>
+
+  <main class="page">
+
+    <!-- ═══ HERO ═══ -->
+    <section class="hero" aria-label="Hero">
+      <p class="hero-eyebrow" aria-hidden="true">
+        <span class="hero-eyebrow-line"></span>
+        prompt engineering education
+      </p>
+
+      <h1 class="hero-title" aria-label="The AI Workshop">
+        <span class="line" data-orig="the ai">the ai</span>
+        <span class="line" data-orig="workshop">workshop</span>
+      </h1>
+
+      <div class="hero-bottom">
+        <p class="hero-sub">
+          The same AI. 10× better outputs.<br>Master prompting and get results that actually move the needle.<br>
+          <span style="color:var(--white)">500+ prompts · 7 LLMs · 10 Claude skills · 100% free.</span>
+        </p>
+        <div class="hero-ctas" role="group" aria-label="Primary actions">
+          <a href="builder.html" class="btn btn-primary">
+            build a prompt now
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="skills.html" class="btn btn-ghost">
+            explore claude skills builder
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <p class="hero-trust">Join 12,000+ engineers, analysts, and founders getting better AI outputs every day</p>
+      </div>
+
+      <div class="hero-scroll" aria-hidden="true">
+        <span class="hero-scroll-line"></span>
+        scroll
+      </div>
+    </section>
+
+    <!-- ═══ STATS ═══ -->
+    <section class="stats reveal" aria-label="Statistics">
+      <div class="stat">
+        <span class="stat-num"><span data-count="500" data-suffix="+">500+</span></span>
+        <span class="stat-label">Curated Prompts</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num"><span data-count="7">7</span></span>
+        <span class="stat-label">LLMs Covered</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num"><span data-count="12" data-suffix="k+">12k+</span></span>
+        <span class="stat-label">Monthly Users</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num"><span data-count="100">100</span><span class="a">%</span></span>
+        <span class="stat-label">Free Forever</span>
+      </div>
+    </section>
+
+    <!-- ═══ WHY IT MATTERS ═══ -->
+    <section class="impact-split" aria-labelledby="impact-heading">
+      <div class="impact-content reveal" style="padding:5rem var(--gutter);grid-column:1/-1;max-width:900px;margin:0 auto;text-align:center;">
+        <p class="section-eyebrow" style="justify-content:center">why it matters</p>
+        <h2 class="section-title" id="impact-heading">The gap between<br>good and great AI<br>is the prompt</h2>
+        <p class="section-lead" style="margin:1.5rem auto 2.5rem;text-align:left;max-width:560px">The same model. The same question. The difference in output quality between a weak prompt and a structured one can be 3x. We teach you to write the structured ones — every time.</p>
+        <div class="impact-bullets" style="max-width:560px;margin:0 auto;">
+          <div class="impact-bullet">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>XML-structured prompts outperform plain text by up to 63%</span>
+          </div>
+          <div class="impact-bullet">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Role prompting shifts the model's output distribution measurably</span>
+          </div>
+          <div class="impact-bullet">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Anti-hallucination constraints reduce confident errors by over 40%</span>
+          </div>
+        </div>
+        <a href="learn.html" class="btn btn-primary" style="margin-top:2.5rem">
+          learn the techniques
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ═══ TOOLS ═══ -->
+    <section class="features" aria-labelledby="features-heading">
+      <div class="features-header reveal">
+        <div>
+          <p class="section-eyebrow">everything you need</p>
+          <h2 class="section-title" id="features-heading">the full<br>toolkit</h2>
+        </div>
+        <p class="section-lead">From interactive tools to deep-dive educational content — built to turn mediocre prompts into precision instruments.</p>
+      </div>
+
+      <nav class="tools-list" aria-label="Tools">
+        <a href="builder.html" class="tool-item">
+          <span class="tool-num">01</span>
+          <div>
+            <div class="tool-name">Prompt Builder</div>
+            <div class="tool-desc">An 8-step wizard that constructs production-grade prompts — role, context, chain-of-thought, and format controls in one place.</div>
+          </div>
+          <span class="tool-arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a href="learn.html" class="tool-item">
+          <span class="tool-num">02</span>
+          <div>
+            <div class="tool-name">Learn Prompting</div>
+            <div class="tool-desc">In-depth guides from fundamentals to advanced — chain-of-thought, few-shot, role prompting, and model-specific patterns for Claude, ChatGPT, Grok, and Gemini.</div>
+          </div>
+          <span class="tool-arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a href="library.html" class="tool-item">
+          <span class="tool-num">03</span>
+          <div>
+            <div class="tool-name">Prompt Library</div>
+            <div class="tool-desc">500+ curated, battle-tested prompts across 8 categories. Searchable, filterable, ready to deploy — or fork as your starting point.</div>
+          </div>
+          <span class="tool-arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a href="skills.html" class="tool-item">
+          <span class="tool-num">04</span>
+          <div>
+            <div class="tool-name">Claude Skills</div>
+            <div class="tool-desc">10 specialized prompt patterns engineered for Claude — XML structure, extended thinking, tool use, and citation mode.</div>
+          </div>
+          <span class="tool-arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+      </nav>
+
+      <!-- Claude spotlight -->
+      <div class="claude-spotlight reveal" style="margin-top:0;padding:0 0 2rem;border-top:none;">
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:2rem;">
+          <span style="font-family:var(--font-mono);font-size:.6875rem;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;">Claude · Anthropic</span>
+          <span style="flex:1;height:1px;background:var(--grey-700);"></span>
+          <a href="skills.html" class="btn btn-ghost btn-sm" style="font-size:.75rem;">View all Claude skills →</a>
+        </div>
+        <p style="font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.5rem);font-weight:800;line-height:1.1;letter-spacing:-0.025em;color:var(--white);max-width:720px;margin-bottom:1rem;">Claude performs best with structured prompts.</p>
+        <p style="font-size:.9375rem;color:var(--white);line-height:1.65;max-width:600px;margin-bottom:2.5rem;">Unlike other models, Claude was trained on XML-delimited prompts as distinct semantic units — wrapping your instructions in explicit tags like <code style="font-family:var(--font-mono);color:var(--accent);font-size:.85em;">&lt;role&gt;</code>, <code style="font-family:var(--font-mono);color:var(--accent);font-size:.85em;">&lt;context&gt;</code>, and <code style="font-family:var(--font-mono);color:var(--accent);font-size:.85em;">&lt;task&gt;</code> can improve output quality by up to 63%.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--grey-700);border:1px solid var(--grey-700);">
+          <div style="background:var(--black);padding:1.5rem;transition:background var(--base);" class="claude-cap-card">
+            <p style="font-family:var(--font-mono);font-size:.625rem;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.5rem;">01</p>
+            <p style="font-weight:700;font-size:.9375rem;margin-bottom:.375rem;">XML Deep Structure</p>
+            <p style="font-size:.8125rem;color:var(--white);line-height:1.55;">Nested tags create multi-layered architectures Claude reads as distinct semantic zones.</p>
+          </div>
+          <div style="background:var(--black);padding:1.5rem;transition:background var(--base);" class="claude-cap-card">
+            <p style="font-family:var(--font-mono);font-size:.625rem;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.5rem;">02</p>
+            <p style="font-weight:700;font-size:.9375rem;margin-bottom:.375rem;">Extended Thinking</p>
+            <p style="font-size:.8125rem;color:var(--white);line-height:1.55;">Activates a private reasoning scratchpad before answering — transforms complex tasks.</p>
+          </div>
+          <div style="background:var(--black);padding:1.5rem;transition:background var(--base);" class="claude-cap-card">
+            <p style="font-family:var(--font-mono);font-size:.625rem;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.5rem;">03</p>
+            <p style="font-weight:700;font-size:.9375rem;margin-bottom:.375rem;">200k Context Window</p>
+            <p style="font-size:.8125rem;color:var(--white);line-height:1.55;">Synthesize entire document sets, cross-reference sections, and detect contradictions.</p>
+          </div>
+          <div style="background:var(--black);padding:1.5rem;transition:background var(--base);" class="claude-cap-card">
+            <p style="font-family:var(--font-mono);font-size:.625rem;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.5rem;">04</p>
+            <p style="font-weight:700;font-size:.9375rem;margin-bottom:.375rem;">Citation Mode</p>
+            <p style="font-size:.8125rem;color:var(--white);line-height:1.55;">Restrict Claude to only information in your documents — every claim maps to a passage.</p>
+          </div>
+          <div style="background:var(--black);padding:1.5rem;transition:background var(--base);" class="claude-cap-card">
+            <p style="font-family:var(--font-mono);font-size:.625rem;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.5rem;">05</p>
+            <p style="font-weight:700;font-size:.9375rem;margin-bottom:.375rem;">Uncertainty Calibration</p>
+            <p style="font-size:.8125rem;color:var(--white);line-height:1.55;">Flag each claim with explicit confidence markers — eliminates confident hallucination.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ BUILDER TEASER ═══ -->
+    <section class="builder-teaser" aria-labelledby="builder-teaser-heading">
+      <div class="builder-teaser-copy reveal">
+        <p class="section-eyebrow">interactive tool</p>
+        <h2 class="section-title" id="builder-teaser-heading">build better<br>prompts, fast</h2>
+        <p class="section-lead">Our 8-step wizard assembles structured, XML-formatted prompts that consistently outperform plain-text requests — for any model, any task.</p>
+        <a href="builder.html" class="btn btn-primary" style="margin-top:2.5rem">
+          open full builder
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="terminal reveal" role="img" aria-label="Animated prompt builder preview">
+        <div class="terminal-bar">
+          <span class="t-dot" aria-hidden="true"></span>
+          <span class="t-dot" aria-hidden="true"></span>
+          <span class="t-dot" aria-hidden="true"></span>
+          <span class="t-name">prompt-output.xml</span>
+        </div>
+        <div class="terminal-body" id="home-terminal-body" aria-live="polite">
+          <span class="t-cursor" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA BAND ═══ -->
+    <section style="background:var(--grey-900);border-top:1px solid var(--grey-700);border-bottom:1px solid var(--grey-700);padding:5rem var(--gutter);text-align:center;">
+      <p class="section-eyebrow" style="justify-content:center;">the workshop difference</p>
+      <p style="font-family:var(--font-display);font-size:clamp(2rem,4.5vw,4rem);font-weight:800;line-height:1.05;color:var(--white);letter-spacing:-0.025em;margin-bottom:2rem">Every tool on this site was built<br>by practitioners, for practitioners.</p>
+      <a href="builder.html" class="btn btn-primary">Try the Builder Free
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </section>
+
+    <!-- ═══ TECHNIQUES ═══ -->
+    <section class="techniques reveal" aria-labelledby="techniques-heading">
+      <div class="techniques-header">
+        <div>
+          <p class="section-eyebrow">learn prompting</p>
+          <h2 class="section-title" id="techniques-heading">techniques<br>by model</h2>
+        </div>
+        <a href="learn.html" class="btn btn-ghost btn-sm">view all guides</a>
+      </div>
+
+      <div class="techniques-scroll" role="list" aria-label="Technique preview cards">
+        <article class="tech-card" role="listitem">
+          <div class="tech-card-accent" aria-hidden="true"></div>
+          <span class="tech-badge badge-beg">Beginner</span>
+          <p class="tech-model">Claude · Anthropic</p>
+          <h3>XML Role Prompting</h3>
+          <p>Claude responds exceptionally well to structured XML tags. Learn how wrapping role, context, and task in explicit tags dramatically improves response quality and consistency.</p>
+        </article>
+
+        <article class="tech-card" role="listitem">
+          <div class="tech-card-accent" aria-hidden="true"></div>
+          <span class="tech-badge badge-int">Intermediate</span>
+          <p class="tech-model">ChatGPT · OpenAI</p>
+          <h3>Chain-of-Thought Prompting</h3>
+          <p>Force the model to "think out loud" before answering. This single technique can improve accuracy on complex reasoning tasks by 30–60% — here's exactly how to implement it.</p>
+        </article>
+
+        <article class="tech-card" role="listitem">
+          <div class="tech-card-accent" aria-hidden="true"></div>
+          <span class="tech-badge badge-int">Intermediate</span>
+          <p class="tech-model">Grok · xAI</p>
+          <h3>Adversarial Questioning</h3>
+          <p>Grok's direct, unfiltered style makes it ideal for adversarial prompting. Use it to stress-test ideas, find weaknesses in arguments, and pressure-test strategies before committing.</p>
+        </article>
+
+        <article class="tech-card" role="listitem">
+          <div class="tech-card-accent" aria-hidden="true"></div>
+          <span class="tech-badge badge-adv">Advanced</span>
+          <p class="tech-model">Claude · Anthropic</p>
+          <h3>Extended Thinking Mode</h3>
+          <p>Claude's extended thinking capability unlocks a separate reasoning phase before responses. This technique is game-changing for complex analysis and multi-step problems.</p>
+        </article>
+
+        <article class="tech-card" role="listitem">
+          <div class="tech-card-accent" aria-hidden="true"></div>
+          <span class="tech-badge badge-adv">Advanced</span>
+          <p class="tech-model">Gemini · Google</p>
+          <h3>Multimodal Few-Shot</h3>
+          <p>Combine image examples with text instructions in few-shot patterns. Gemini's native multimodality lets you demonstrate the exact output format using visual references.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ═══ MARQUEE ═══ -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">"The right prompt is the difference between a tool and a collaborator." <span class="marquee-sep">◆</span></span>
+        <span class="marquee-item">"Prompt engineering is the new interface design." <span class="marquee-sep">◆</span></span>
+        <span class="marquee-item">"Specificity is the secret weapon." <span class="marquee-sep">◆</span></span>
+        <span class="marquee-item">"Structure unlocks capability." <span class="marquee-sep">◆</span></span>
+        <span class="marquee-item">"The model knows more than it shows — your job is to ask better." <span class="marquee-sep">◆</span></span>
+        <span class="marquee-item">"Context is not optional. It's the foundation." <span class="marquee-sep">◆</span></span>
+        <span class="marquee-item">"The right prompt is the difference between a tool and a collaborator." <span class="marquee-sep">◆</span></span>
+        <span class="marquee-item">"Prompt engineering is the new interface design." <span class="marquee-sep">◆</span></span>
+        <span class="marquee-item">"Specificity is the secret weapon." <span class="marquee-sep">◆</span></span>
+        <span class="marquee-item">"Structure unlocks capability." <span class="marquee-sep">◆</span></span>
+        <span class="marquee-item">"The model knows more than it shows — your job is to ask better." <span class="marquee-sep">◆</span></span>
+        <span class="marquee-item">"Context is not optional. It's the foundation." <span class="marquee-sep">◆</span></span>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <a href="index.html" class="footer-logo">the ai <span>workshop</span></a>
+    <div class="footer-right">
+      <nav aria-label="Footer navigation">
+        <ul class="footer-nav" role="list">
+          <li><a href="learn.html">learn</a></li>
+          <li><a href="library.html">library</a></li>
+          <li><a href="builder.html">prompt builder</a></li>
+          <li><a href="skills.html">claude skills builder</a></li>
+          
+        </ul>
+      </nav>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="nav-github" aria-label="GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

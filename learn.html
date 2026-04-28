@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn Prompting — The AI Workshop</title>
+  <meta name="description" content="Master AI prompt engineering from fundamentals to advanced techniques. In-depth guides for Claude, ChatGPT, Grok, and Gemini.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="learn">
+
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">the ai <span>workshop</span></a>
+    <ul class="nav-links" role="list">
+      <li><a href="learn.html" class="active">learn</a></li>
+      <li><a href="library.html" data-shuffle>library</a></li>
+      <li><a href="builder.html" data-shuffle>prompt builder</a></li>
+      <li><a href="skills.html" data-shuffle>claude skills builder</a></li>
+      
+    </ul>
+    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="nav-github" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+    <button class="nav-menu-btn" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+  </nav>
+
+  <div class="nav-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <button class="nav-overlay-close" aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <a href="learn.html">learn</a><a href="library.html">library</a><a href="builder.html">prompt builder</a><a href="skills.html">claude skills builder</a>
+  </div>
+
+  <main class="page">
+
+    <!-- HERO -->
+    <header class="learn-hero" aria-labelledby="learn-heading">
+      <p class="section-eyebrow reveal">education hub</p>
+      <h1 class="section-title reveal" id="learn-heading">Learn<br>Prompting</h1>
+      <p class="section-lead reveal" style="margin-top:1.25rem;">From zero to expert. In-depth guides covering every technique that matters — with worked examples for Claude, ChatGPT, Grok, and Gemini.</p>
+    </header>
+
+    <!-- TWO-COLUMN LAYOUT -->
+    <div class="learn-layout">
+
+      <!-- SIDEBAR -->
+      <aside class="learn-sidebar" aria-label="Course navigation">
+        <div class="sidebar-group">
+          <p class="sidebar-group-label">Fundamentals</p>
+          <a href="#fundamentals" class="sidebar-link active">What is Prompt Engineering?</a>
+          <a href="#anatomy" class="sidebar-link">Anatomy of a Great Prompt</a>
+          <a href="#context" class="sidebar-link">The Power of Context</a>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-label">Core Techniques</p>
+          <a href="#role-prompting" class="sidebar-link">Role Prompting</a>
+          <a href="#chain-of-thought" class="sidebar-link">Chain of Thought</a>
+          <a href="#few-shot" class="sidebar-link">Few-Shot Prompting</a>
+          <a href="#output-control" class="sidebar-link">Output Format Control</a>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-label">Advanced Techniques</p>
+          <a href="#xml-structure" class="sidebar-link">
+            XML Structure (Claude)
+            <span class="sidebar-link-badge lbadge-new">Claude</span>
+          </a>
+          <a href="#tree-of-thought" class="sidebar-link">Tree of Thought</a>
+          <a href="#self-critique" class="sidebar-link">Self-Critique Loops</a>
+          <a href="#multi-agent" class="sidebar-link">
+            Multi-Agent Patterns
+            <span class="sidebar-link-badge lbadge-new">New</span>
+          </a>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-label">Model Guides</p>
+          <a href="#claude-guide" class="sidebar-link">Claude Guide</a>
+          <a href="#chatgpt-guide" class="sidebar-link">ChatGPT Guide</a>
+          <a href="#grok-guide" class="sidebar-link">Grok Guide</a>
+        </div>
+      </aside>
+
+      <!-- CONTENT -->
+      <div class="learn-content" role="main">
+
+        <!-- MODULE 1: FUNDAMENTALS -->
+        <article class="learn-module reveal" id="fundamentals">
+          <p class="module-eyebrow">01 / Fundamentals</p>
+          <h2 class="module-title">What Is Prompt<br>Engineering?</h2>
+          <p class="module-intro">Prompt engineering is the discipline of crafting inputs to language models that reliably produce the outputs you need. It's part art, part science — and 100% learnable.</p>
+          <div class="model-pills">
+            <span class="mpill mpill-claude">Claude</span>
+            <span class="mpill mpill-chatgpt">ChatGPT</span>
+            <span class="mpill mpill-grok">Grok</span>
+            <span class="mpill mpill-gemini">Gemini</span>
+          </div>
+          <div class="module-body">
+            <p>Language models are next-token predictors — they output the most statistically likely continuation of whatever you give them. This sounds limiting, but it means the model's output is exquisitely sensitive to how you frame your input. A vague prompt gets a vague response. A precise, structured prompt gets a precise, structured response.</p>
+            <h4>Why does it matter?</h4>
+            <p>The gap between a mediocre prompt and an expert one can mean the difference between a response that's barely useful and one that saves hours of work. Studies show that structured prompting techniques can improve output quality by 40–70% on complex tasks.</p>
+            <h4>The three variables you control</h4>
+            <p><strong style="color:var(--white)">1. Framing</strong> — Who is the model? What context does it have? What is it trying to achieve?<br>
+            <strong style="color:var(--white)">2. Instruction clarity</strong> — Is the task specific, actionable, and unambiguous?<br>
+            <strong style="color:var(--white)">3. Output scaffolding</strong> — Does the model know what format you expect?</p>
+          </div>
+        </article>
+
+        <!-- MODULE 2: ANATOMY -->
+        <article class="learn-module reveal" id="anatomy">
+          <p class="module-eyebrow">02 / Fundamentals</p>
+          <h2 class="module-title">Anatomy of a<br>Great Prompt</h2>
+          <p class="module-intro">Every high-performing prompt shares the same structural DNA. Master these five components and you'll never write a weak prompt again.</p>
+          <div class="module-body">
+            <p>A complete, well-structured prompt contains five elements. You don't always need all five — but knowing when to include each is the core skill.</p>
+            <h4>The five components</h4>
+            <div class="code-example">
+              <span class="code-label">structure</span>
+&lt;role&gt;You are [expert identity with specific credentials]&lt;/role&gt;
+
+&lt;context&gt;[Situation, constraints, who this is for, what's at stake]&lt;/context&gt;
+
+&lt;task&gt;[Specific, action-verb-led instruction with measurable output]&lt;/task&gt;
+
+&lt;output_format&gt;[Exactly how you want the response structured]&lt;/output_format&gt;
+
+&lt;constraints&gt;[Reasoning style, length, style, anti-hallucination guard]&lt;/constraints&gt;
+            </div>
+            <h4>Why XML tags?</h4>
+            <p>Claude and many modern LLMs are trained on structured data. Using XML-style tags to delimit each component dramatically improves adherence to instructions — the model can parse each element independently rather than treating the whole prompt as an undifferentiated string of text.</p>
+            <h4>The role component</h4>
+            <p>This is the highest-leverage element. A strong role doesn't just say "you are a marketing expert" — it says "You are a B2B SaaS growth strategist with 12 years of experience scaling companies from $1M to $50M ARR." Specificity activates a much richer set of capabilities in the model.</p>
+          </div>
+        </article>
+
+        <!-- MODULE 3: ROLE PROMPTING -->
+        <article class="learn-module reveal" id="role-prompting">
+          <p class="module-eyebrow">03 / Core Techniques</p>
+          <h2 class="module-title">Role<br>Prompting</h2>
+          <p class="module-intro">Assigning an expert persona to the model is the single highest-leverage technique in prompt engineering. Here's why it works and how to do it right.</p>
+          <div class="model-pills">
+            <span class="mpill mpill-claude">Claude</span>
+            <span class="mpill mpill-chatgpt">ChatGPT</span>
+          </div>
+          <div class="module-body">
+            <p>When you give a model a specific expert identity, you're activating a different distribution of tokens — essentially shifting which patterns in its training data it draws from. A generic "helpful assistant" draws from a broad, averaged distribution. A "senior quantitative analyst at a hedge fund" draws from a narrower, more technically precise one.</p>
+            <h4>Weak vs. strong role prompting</h4>
+            <div class="code-example">
+              <span class="code-label">weak — too generic</span>
+You are a helpful marketing assistant. Help me with my email campaign.
+            </div>
+            <div class="code-example">
+              <span class="code-label">strong — specific &amp; credentialed</span>
+&lt;role&gt;
+You are a direct-response copywriter with 15+ years of experience in B2B SaaS.
+You've written campaigns that generated $50M+ in pipeline. You know what converts
+in the mid-market segment, and you don't waste words.
+&lt;/role&gt;
+            </div>
+            <h4>Depth vs. breadth</h4>
+            <p>For complex, domain-specific tasks, add experiential depth: "reference your experience explicitly," "speak as someone who has navigated this specific situation." For simpler tasks, a one-line role is sufficient.</p>
+            <h4>Combining role with persona depth</h4>
+            <p>The "deep persona" modifier tells the model to maintain the role throughout, reference its expertise naturally, and avoid breaking character with generic hedges. Enable this in the builder's Step 7 for maximum effect.</p>
+          </div>
+        </article>
+
+        <!-- MODULE 4: CHAIN OF THOUGHT -->
+        <article class="learn-module reveal" id="chain-of-thought">
+          <p class="module-eyebrow">04 / Core Techniques</p>
+          <h2 class="module-title">Chain of<br>Thought</h2>
+          <p class="module-intro">A single phrase — "think step by step" — can improve model performance on complex reasoning tasks by 30–60%. Here's the mechanism behind why it works.</p>
+          <div class="model-pills">
+            <span class="mpill mpill-claude">Claude</span>
+            <span class="mpill mpill-chatgpt">ChatGPT</span>
+            <span class="mpill mpill-gemini">Gemini</span>
+          </div>
+          <div class="module-body">
+            <p>Language models generate tokens sequentially — each token is conditioned on all previous tokens. When you instruct the model to reason before answering, the intermediate reasoning steps become context for the final answer, allowing the model to "correct" itself as it goes.</p>
+            <h4>Basic chain of thought</h4>
+            <div class="code-example">
+              <span class="code-label">constraint addition</span>
+Think step by step before answering. Show your reasoning process before
+providing your final conclusion.
+            </div>
+            <h4>Zero-shot vs. few-shot CoT</h4>
+            <p><strong style="color:var(--white)">Zero-shot CoT</strong> adds "think step by step" to any prompt. It works for most tasks with minimal effort.<br><strong style="color:var(--white)">Few-shot CoT</strong> provides examples of the reasoning process before your actual question. Use this for complex multi-step problems where you need a specific reasoning format.</p>
+            <h4>When to use it</h4>
+            <p>Chain of thought shines on math, logic puzzles, multi-step analysis, and any task where the answer requires sequential reasoning. It's less valuable for simple factual lookup or creative generation where reasoning doesn't improve outcomes.</p>
+          </div>
+        </article>
+
+        <!-- MODULE 5: XML STRUCTURE -->
+        <article class="learn-module reveal" id="xml-structure">
+          <p class="module-eyebrow">05 / Advanced Techniques</p>
+          <h2 class="module-title">XML Structure<br>(Claude)</h2>
+          <p class="module-intro">Claude is specifically optimized to respond to XML-structured prompts. This is not cosmetic — it fundamentally changes how Claude processes and responds to your instructions.</p>
+          <div class="model-pills">
+            <span class="mpill mpill-claude">Claude</span>
+          </div>
+          <div class="module-body">
+            <p>Anthropic's training data includes vast amounts of structured XML, and Claude's system prompt architecture uses XML tags internally. This means Claude has learned to treat XML-delimited sections as distinct processing units — it can independently weight, follow, and reference each tagged section.</p>
+            <h4>Practical XML structure for Claude</h4>
+            <div class="code-example">
+              <span class="code-label">production-grade claude prompt</span>
+&lt;role&gt;
+You are a senior product strategist with deep experience in B2B SaaS.
+You are known for brutal honesty and data-driven recommendations.
+&lt;/role&gt;
+
+&lt;context&gt;
+We are a Series A company ($5M ARR) building compliance software for fintech.
+Our primary competitors are ComplyAdvantage and Alloy.
+Current NRR: 108%. Churn is at 2.3% monthly in the $10k-$50k ARR segment.
+&lt;/context&gt;
+
+&lt;task&gt;
+Analyze our churn rate and recommend 3 specific retention interventions,
+each with estimated impact, implementation difficulty, and a 90-day action plan.
+&lt;/task&gt;
+
+&lt;constraints&gt;
+Think step by step. Only include information you are confident about.
+Flag any assumptions explicitly. Be direct — no corporate hedging.
+&lt;/constraints&gt;
+            </div>
+            <h4>Key tags and their effects</h4>
+            <p><code style="font-family:var(--font-mono);color:var(--accent)">&lt;role&gt;</code> — activates expert persona and calibrates vocabulary/depth.<br>
+            <code style="font-family:var(--font-mono);color:var(--accent)">&lt;context&gt;</code> — grounds the response in specific facts, prevents hallucination.<br>
+            <code style="font-family:var(--font-mono);color:var(--accent)">&lt;task&gt;</code> — defines exactly what is being asked; the clearer, the better.<br>
+            <code style="font-family:var(--font-mono);color:var(--accent)">&lt;constraints&gt;</code> — modifies reasoning style, format, and guardrails.</p>
+          </div>
+        </article>
+
+        <!-- MODULE 6: FEW-SHOT -->
+        <article class="learn-module reveal" id="few-shot">
+          <p class="module-eyebrow">06 / Core Techniques</p>
+          <h2 class="module-title">Few-Shot<br>Prompting</h2>
+          <p class="module-intro">Demonstrate the exact output you want by providing examples directly in the prompt. The model learns the pattern — and replicates it precisely.</p>
+          <div class="model-pills">
+            <span class="mpill mpill-claude">Claude</span>
+            <span class="mpill mpill-chatgpt">ChatGPT</span>
+            <span class="mpill mpill-grok">Grok</span>
+            <span class="mpill mpill-gemini">Gemini</span>
+          </div>
+          <div class="module-body">
+            <p>Few-shot prompting exploits the model's in-context learning capability — its ability to infer patterns from examples provided in the prompt, without any weight updates. Provide 2–5 examples of input → output pairs, then give your real input. The model maps its output to match the demonstrated pattern.</p>
+            <h4>Three-shot example structure</h4>
+            <div class="code-example">
+              <span class="code-label">few-shot pattern</span>
+Convert each company description into a punchy one-line value proposition.
+
+Example 1:
+Input: We build analytics software for e-commerce stores.
+Output: Real-time revenue intelligence for Shopify brands — zero setup, instant ROI.
+
+Example 2:
+Input: Our platform helps HR teams track employee performance.
+Output: Replace annual reviews with continuous performance clarity.
+
+Example 3:
+Input: We provide cybersecurity training for employees.
+Output: Turn your biggest security vulnerability into your first line of defense.
+
+Now convert this:
+Input: We build AI-powered scheduling tools for healthcare clinics.
+Output:
+            </div>
+            <h4>Optimal shot count</h4>
+            <p>1 shot often beats zero. 3 shots is usually the sweet spot. 5+ shots only helps for very specific format requirements. More shots consume context window — use only what you need.</p>
+          </div>
+        </article>
+
+        <!-- MODULE 7: CLAUDE GUIDE -->
+        <article class="learn-module reveal" id="claude-guide">
+          <p class="module-eyebrow">07 / Model Guides</p>
+          <h2 class="module-title">The Claude<br>Guide</h2>
+          <p class="module-intro">Claude (by Anthropic) is the most nuanced and instruction-following model available. These patterns unlock its full capability.</p>
+          <div class="model-pills">
+            <span class="mpill mpill-claude">Claude</span>
+          </div>
+          <div class="module-body">
+            <h4>Claude's unique strengths</h4>
+            <p><strong style="color:var(--white)">Long context mastery.</strong> Claude handles 200k+ token context windows without degradation. Use this for document analysis, code review of entire codebases, and multi-document synthesis.<br><br>
+            <strong style="color:var(--white)">XML responsiveness.</strong> No other major model responds to structured XML prompts as consistently as Claude. Always use XML structure for complex Claude prompts.<br><br>
+            <strong style="color:var(--white)">Constitutional AI alignment.</strong> Claude is trained to be helpful, harmless, and honest. Don't prompt against these values — work with them. Ask it to flag assumptions and uncertainties explicitly.</p>
+            <h4>Claude-specific patterns that work</h4>
+            <div class="code-example">
+              <span class="code-label">extended analysis pattern</span>
+&lt;task&gt;
+Before answering, reflect on this problem from multiple perspectives.
+Consider: (1) The immediate question, (2) Second-order effects,
+(3) What a skeptic would say, (4) What evidence would change your view.
+Then synthesize your analysis.
+&lt;/task&gt;
+            </div>
+            <h4>What to avoid with Claude</h4>
+            <p>Avoid vague, open-ended prompts without clear success criteria. Claude's helpfulness means it will fill ambiguity with its own assumptions — which may not match yours. The more specific your task definition, the better the output.</p>
+          </div>
+        </article>
+
+      </div><!-- /learn-content -->
+    </div><!-- /learn-layout -->
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <a href="index.html" class="footer-logo">the ai <span>workshop</span></a>
+    <div class="footer-right">
+      <nav aria-label="Footer navigation"><ul class="footer-nav" role="list">
+        <li><a href="learn.html" data-shuffle>learn</a></li><li><a href="library.html" data-shuffle>library</a></li><li><a href="builder.html" data-shuffle>prompt builder</a></li><li><a href="skills.html" data-shuffle>claude skills builder</a></li>
+      </ul></nav>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="nav-github" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
